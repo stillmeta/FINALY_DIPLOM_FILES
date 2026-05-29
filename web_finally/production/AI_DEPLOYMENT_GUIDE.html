@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Загварыг Production Service болгон Deploy хийх</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: #fff;
+    padding: 40px 60px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Cover */
+  .cover {
+    text-align: center;
+    padding: 60px 0 50px;
+    border-bottom: 3px solid #1a1a2e;
+    margin-bottom: 40px;
+  }
+  .cover .tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1a1a2e;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .cover .sub {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 24px;
+  }
+  .cover .meta {
+    display: inline-flex;
+    gap: 32px;
+    background: #f5f7fa;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 12px;
+    color: #444;
+  }
+  .cover .meta span { font-weight: 700; color: #1a1a2e; }
+
+  /* TOC */
+  .toc {
+    background: #f8f9fc;
+    border: 1px solid #e2e6ef;
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+  .toc h2 {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .toc ol {
+    columns: 2;
+    column-gap: 32px;
+    padding-left: 18px;
+  }
+  .toc li {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+    break-inside: avoid;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 42px;
+    page-break-inside: avoid;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1a1a2e;
+  }
+  .section-num {
+    background: #1a1a2e;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1a1a2e;
+  }
+
+  p { margin-bottom: 10px; color: #333; }
+
+  /* Code blocks */
+  pre {
+    background: #1a1a2e;
+    color: #e8eaf0;
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  code {
+    background: #f0f2f8;
+    color: #c0392b;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 12px;
+  }
+  th {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e8eaef;
+    color: #333;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8f9fc; }
+  tr:hover td { background: #eef0f8; }
+
+  /* Callout boxes */
+  .box {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 12px;
+  }
+  .box-info { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .box-warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .box-tip  { background: #f0fdf4; border-left: 4px solid #22c55e; }
+  .box strong { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+  .box-info strong { color: #1d4ed8; }
+  .box-warn strong { color: #b45309; }
+  .box-tip  strong { color: #15803d; }
+
+  /* List */
+  ul, ol { padding-left: 20px; margin: 10px 0; }
+  li { margin-bottom: 5px; color: #333; }
+
+  /* Print */
+  @media print {
+    body { padding: 20px 32px; }
+    .section { page-break-inside: avoid; }
+    pre { page-break-inside: avoid; }
+    table { page-break-inside: avoid; }
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #e2e6ef;
+    margin: 32px 0;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 1px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e6ef;
+    margin-top: 48px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="tag">Техникийн гарын авлага</div>
+  <h1>AI Загварыг Production Service<br>болгон Deploy хийх</h1>
+  <div class="sub">Эхлэгч болон дунд түвшний AI инженерт зориулсан бүрэн тайлбар</div>
+  <div class="meta">
+    <div>Сэдвийн тоо: <span>20</span></div>
+    <div>Түвшин: <span>Дунд</span></div>
+    <div>Огноо: <span>2026</span></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>Агуулга</h2>
+  <ol>
+    <li>AI загварыг сервис болгон deploy хийх</li>
+    <li>Gradio demo vs Production backend</li>
+    <li>FastAPI/Flask яагаад ашигладаг вэ</li>
+    <li>GPU шаардлага</li>
+    <li>GPU VRAM vs System RAM vs CPU</li>
+    <li>16GB VRAM-д ямар загвар ажиллах вэ</li>
+    <li>Нэг GPU сервер хэдэн хэрэглэгчид үйлчлэх вэ</li>
+    <li>Inference хурдад нөлөөлөх зүйлс</li>
+    <li>Latency vs Throughput</li>
+    <li>Real-time video vs Image inference</li>
+    <li>Quantization</li>
+    <li>Queue system ба batching</li>
+    <li>Docker ба containerization</li>
+    <li>Scaling AI services</li>
+    <li>Kubernetes basics</li>
+    <li>Архитектурын зөвлөмж</li>
+    <li>Серверийн тодорхойлолт</li>
+    <li>Best practices</li>
+    <li>Нийтлэг алдаа ба bottleneck</li>
+    <li>GPU monitoring</li>
+  </ol>
+</div>
+
+
+<!-- 1 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>"AI загварыг сервис болгон deploy хийх" гэж юу вэ?</h2>
+  </div>
+  <p>Сургасан AI загварыг <strong>интернетээр хүн бүр ашиглах боломжтой API</strong> болгон хувиргах үйл явцыг хэлнэ.</p>
+  <pre>[Сургасан загвар .pt/.safetensors]
+           ↓
+   [API сервер (FastAPI)]
+           ↓
+   [Клиент HTTP хүсэлт явуулна]
+           ↓
+   [Загвар inference хийнэ]
+           ↓
+   [JSON хариу буцаана]</pre>
+  <table>
+    <tr><th>Үе шат</th><th>Тайлбар</th></tr>
+    <tr><td>Development</td><td>Jupyter/Colab дээр туршиж сурна</td></tr>
+    <tr><td>Staging</td><td>Production-тай ижил орчинд тест хийнэ</td></tr>
+    <tr><td>Production</td><td>Бодит хэрэглэгчид ашиглана</td></tr>
+  </table>
+</div>
+
+<!-- 2 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>Gradio Demo vs Production Backend</h2>
+  </div>
+  <table>
+    <tr><th></th><th>Gradio</th><th>Production (FastAPI)</th></tr>
+    <tr><td>Зорилго</td><td>Хурдан demo харуулах</td><td>Бодит хэрэглэгчид үйлчлэх</td></tr>
+    <tr><td>Давхар хүсэлт</td><td>Дэмждэггүй</td><td>Queue + async дэмждэг</td></tr>
+    <tr><td>Authentication</td><td>Байхгүй</td><td>JWT / API key</td></tr>
+    <tr><td>Хурд</td><td>Удаан</td><td>Оновчлогдсон</td></tr>
+    <tr><td>Monitoring</td><td>Байхгүй</td><td>Prometheus / Grafana</td></tr>
+    <tr><td>Scale хийх</td><td>Боломжгүй</td><td>Kubernetes-р хялбар</td></tr>
+    <tr><td>Ашиглалт</td><td>Prototype</td><td>Enterprise</td></tr>
+  </table>
+  <div class="box box-info"><strong>Дүгнэлт</strong>Gradio = танилцуулга. FastAPI = бодит бизнес.</div>
+</div>
+
+<!-- 3 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>Яагаад FastAPI/Flask ашигладаг вэ?</h2>
+  </div>
+  <pre>from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.model = load_model()   # startup — нэг удаа ачаална
+    yield
+    del app.state.model              # shutdown
+
+app = FastAPI(lifespan=lifespan)
+
+@app.post("/predict")
+async def predict(data: RequestModel):
+    result = app.state.model.infer(data.image)
+    return {"result": result}</pre>
+  <table>
+    <tr><th>Шалтгаан</th><th>Тайлбар</th></tr>
+    <tr><td>Async</td><td>Нэгэн зэрэг олон хүсэлт боловсруулна</td></tr>
+    <tr><td>Pydantic</td><td>Автомат input validation</td></tr>
+    <tr><td>OpenAPI docs</td><td>/docs хаягаар автомат swagger</td></tr>
+    <tr><td>Хурд</td><td>Flask-аас 3–5x хурдан</td></tr>
+    <tr><td>Type safety</td><td>Алдаа эрт илэрнэ</td></tr>
+  </table>
+</div>
+
+<!-- 4 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>GPU шаардлага</h2>
+  </div>
+  <table>
+    <tr><th>Загварын хэмжээ</th><th>float32</th><th>float16</th><th>4-bit</th><th>GPU жишээ</th></tr>
+    <tr><td>7B параметр</td><td>28 GB</td><td>14 GB</td><td>4 GB</td><td>RTX 3080, T4</td></tr>
+    <tr><td>13B параметр</td><td>52 GB</td><td>26 GB</td><td>8 GB</td><td>RTX 3090, A10G</td></tr>
+    <tr><td>34B параметр</td><td>136 GB</td><td>68 GB</td><td>20 GB</td><td>A100 40GB</td></tr>
+    <tr><td>70B параметр</td><td>280 GB</td><td>140 GB</td><td>40 GB</td><td>A100 80GB ×2</td></tr>
+  </table>
+  <div class="box box-tip"><strong>Томьёо</strong>
+    Шаардлагатай VRAM (GB) = Параметрийн тоо (B) × Байт хэмжээ<br>
+    float32 = 4 байт &nbsp;|&nbsp; float16 = 2 байт &nbsp;|&nbsp; 4-bit = 0.5 байт
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2>GPU VRAM vs System RAM vs CPU</h2>
+  </div>
+  <pre>┌─────────────────────────────────────────────┐
+│                  СЕРВЕР                     │
+│  ┌────────────┐         ┌───────────────┐   │
+│  │    CPU     │  PCIe   │     GPU       │   │
+│  │ 64–256 GB  │◄───────►│ VRAM: 16–80GB │   │
+│  │ System RAM │         │ Tensor cores  │   │
+│  └────────────┘         └───────────────┘   │
+│  ┌─────────────────────────────────────┐    │
+│  │          SSD Storage                │    │
+│  │      (загвар файлууд)               │    │
+│  └─────────────────────────────────────┘    │
+└─────────────────────────────────────────────┘</pre>
+  <table>
+    <tr><th></th><th>GPU VRAM</th><th>System RAM</th><th>CPU</th></tr>
+    <tr><td>Юунд хэрэгтэй</td><td>Загварын жин, activations</td><td>Өгөгдөл preprocessing</td><td>Логик, I/O, сүлжээ</td></tr>
+    <tr><td>Хурд</td><td>~2 TB/s</td><td>~100 GB/s</td><td>~50 GB/s</td></tr>
+    <tr><td>Хэмжээ</td><td>8–80 GB</td><td>32–512 GB</td><td>—</td></tr>
+    <tr><td>Хоосорвол</td><td>OOM crash</td><td>Swap (удаан)</td><td>Удаан ч ажилна</td></tr>
+  </table>
+  <div class="box box-warn"><strong>Дүрэм</strong>Загварын жин заавал VRAM-д багтах ёстой. Багтахгүй бол crash болно.</div>
+</div>
+
+<!-- 6 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2>16GB VRAM-д ямар загвар ажиллах вэ?</h2>
+  </div>
+  <table>
+    <tr><th>Загвар</th><th>Хэмжээ</th><th>16GB дээр</th><th>Тэмдэглэл</th></tr>
+    <tr><td>YOLOv8n/s/m</td><td>6–25 MB</td><td>✅ Batch 32+</td><td>Маш хурдан</td></tr>
+    <tr><td>Whisper Large-v3</td><td>3 GB</td><td>✅</td><td>Дуу бичлэг</td></tr>
+    <tr><td>LLaMA 3.1 8B (4bit)</td><td>~5 GB</td><td>✅</td><td>Текст</td></tr>
+    <tr><td>Qwen2.5-VL 7B (4bit)</td><td>~5 GB</td><td>✅</td><td>Видео/зураг</td></tr>
+    <tr><td>LLaMA 3.1 70B (4bit)</td><td>~40 GB</td><td>❌</td><td>Хэт том</td></tr>
+    <tr><td>Stable Diffusion XL</td><td>~8 GB</td><td>✅</td><td>Зураг үүсгэх</td></tr>
+  </table>
+</div>
+
+<!-- 7 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>Нэг GPU сервер хэдэн хэрэглэгчид үйлчлэх вэ?</h2>
+  </div>
+  <pre>Нэгж цагт хүсэлт = 3600 / inference_seconds
+
+  YOLO   (0.05 сек):   3600 / 0.05  = 72,000 хүсэлт/цаг
+  Whisper  (3 сек):    3600 / 3     =  1,200 хүсэлт/цаг
+  Qwen VLM (30 сек):   3600 / 30   =    120 хүсэлт/цаг</pre>
+  <table>
+    <tr><th>Загвар</th><th>Inference хугацаа</th><th>Нэгж цагт</th><th>Давхар хэрэглэгч</th></tr>
+    <tr><td>YOLOv8</td><td>20–50 мс</td><td>70,000+</td><td>500–1000</td></tr>
+    <tr><td>Whisper</td><td>2–5 сек</td><td>700–1800</td><td>50–100</td></tr>
+    <tr><td>Qwen VLM</td><td>20–60 сек</td><td>60–180</td><td>5–20</td></tr>
+    <tr><td>SD XL</td><td>5–15 сек</td><td>240–720</td><td>20–50</td></tr>
+  </table>
+</div>
+
+<!-- 8 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <h2>Inference хурдад нөлөөлөх зүйлс</h2>
+  </div>
+  <pre>Нийт хугацаа = Preprocessing + GPU inference + Postprocessing + Network
+                   (CPU)          (GPU)            (CPU)          (I/O)</pre>
+  <table>
+    <tr><th>Хүчин зүйл</th><th>Нөлөө</th><th>Оновчлол</th></tr>
+    <tr><td>Загварын хэмжээ</td><td>Их</td><td>Quantization, pruning</td></tr>
+    <tr><td>Batch size</td><td>Их</td><td>Оновчтой batch сонгох</td></tr>
+    <tr><td>Зургийн resolution</td><td>Их</td><td>Resize preprocessing</td></tr>
+    <tr><td>GPU generation</td><td>Их</td><td>Шинэ GPU (A100 > V100 > T4)</td></tr>
+    <tr><td>Precision (fp32/fp16)</td><td>Их</td><td>fp16 эсвэл bf16 ашиглах</td></tr>
+    <tr><td>CPU→GPU transfer</td><td>Дунд</td><td>Pinned memory</td></tr>
+    <tr><td>Disk I/O</td><td>Бага</td><td>SSD, загвар RAM-д байлгах</td></tr>
+  </table>
+</div>
+
+<!-- 9 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <h2>Latency vs Throughput</h2>
+  </div>
+  <pre>LATENCY    = Нэг хүсэлт дуусах хугацаа (мс, сек)
+             "Нэг хариу хэр хурдан ирэх вэ?"
+
+THROUGHPUT = Нэгж цагт хэдэн хүсэлт боловсруулах вэ
+             "Секундэд хэдийг хийж чадах вэ?"</pre>
+  <table>
+    <tr><th>Тохируулга</th><th>Latency</th><th>Throughput</th></tr>
+    <tr><td>Batch = 1</td><td>50 мс</td><td>20 req/s</td></tr>
+    <tr><td>Batch = 8</td><td>200 мс</td><td>40 req/s</td></tr>
+    <tr><td>Batch = 32</td><td>500 мс</td><td>64 req/s</td></tr>
+  </table>
+  <div class="box box-info"><strong>Хэрэглэх тохиолдол</strong>
+    Real-time апп (chatbot, live detection): Latency чухал<br>
+    Batch processing (bulk video analysis): Throughput чухал
+  </div>
+</div>
+
+<!-- 10 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2>Real-time Video vs Image Inference</h2>
+  </div>
+  <table>
+    <tr><th></th><th>Image</th><th>Real-time Video</th><th>Batch Video</th></tr>
+    <tr><td>Оролт</td><td>1 зураг</td><td>Камерын frame stream</td><td>Бүтэн видео файл</td></tr>
+    <tr><td>FPS шаардлага</td><td>—</td><td>25–30 FPS</td><td>Хамаагүй</td></tr>
+    <tr><td>Latency</td><td>&lt;200 мс</td><td>&lt;33 мс/frame</td><td>Хамаагүй</td></tr>
+    <tr><td>Хүндрэл</td><td>Хялбар</td><td>Хамгийн хэцүү</td><td>Дунд</td></tr>
+  </table>
+  <pre>[IP Camera] → [Frame buffer] → [YOLO GPU] → [Tracker] → [Alert]
+                   ↑                              ↓
+            Drop frames if                  WebSocket → Frontend
+            queue full</pre>
+</div>
+
+<!-- 11 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <h2>Quantization — яагаад чухал вэ?</h2>
+  </div>
+  <pre>float32: ████████████████  (4 байт — өндөр нарийвчлал)
+float16: ████████          (2 байт — бага алдагдал)
+int8:    ████              (1 байт — мэдэгдэхүйц алдагдал)
+4-bit:   ██                (0.5 байт — чанар буурч болно)</pre>
+  <table>
+    <tr><th></th><th>float32</th><th>float16/bf16</th><th>int8</th><th>4-bit (NF4)</th></tr>
+    <tr><td>VRAM</td><td>100%</td><td>50%</td><td>25%</td><td>12.5%</td></tr>
+    <tr><td>Хурд</td><td>1×</td><td>2×</td><td>3–4×</td><td>2–3×</td></tr>
+    <tr><td>Чанарын алдагдал</td><td>0%</td><td>&lt;0.1%</td><td>1–3%</td><td>3–7%</td></tr>
+    <tr><td>Хэрэглээ</td><td>Сургалт</td><td>Production</td><td>Edge</td><td>Хязгаарлагдмал GPU</td></tr>
+  </table>
+</div>
+
+<!-- 12 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <h2>Queue System ба Batching</h2>
+  </div>
+  <pre>Хэрэглэгч 1 ──┐
+Хэрэглэгч 2 ──┤
+Хэрэглэгч 3 ──┼──► [Queue] ──► [Batch Builder] ──► [GPU] ──► Response
+Хэрэглэгч 4 ──┤     Redis        batch_size=8
+Хэрэглэгч 5 ──┘</pre>
+  <table>
+    <tr><th>Queue байхгүй</th><th>Queue байгаа</th></tr>
+    <tr><td>100 хүн нэгэн зэрэг → OOM crash</td><td>100 хүн queue-д орно</td></tr>
+    <tr><td>Retry механизм байхгүй</td><td>Автомат retry</td></tr>
+    <tr><td>Priority байхгүй</td><td>VIP хэрэглэгч түрүүлнэ</td></tr>
+  </table>
+  <table>
+    <tr><th>Технологи</th><th>Хэрэглэх тохиолдол</th></tr>
+    <tr><td>Redis + Celery</td><td>Энгийн task queue</td></tr>
+    <tr><td>RabbitMQ</td><td>Enterprise, тогтвортой</td></tr>
+    <tr><td>Ray Serve</td><td>AI-д зориулагдсан, хамгийн сайн</td></tr>
+    <tr><td>Triton Server</td><td>NVIDIA-н production стандарт</td></tr>
+  </table>
+</div>
+
+<!-- 13 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <h2>Docker ба Containerization</h2>
+  </div>
+  <pre>FROM nvidia/cuda:12.1-cudnn8-runtime-ubuntu22.04
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY model/ ./model/
+COPY app.py .
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]</pre>
+  <table>
+    <tr><th>Ач тус</th><th>Тайлбар</th></tr>
+    <tr><td>Reproducibility</td><td>"Миний машинд ажиллана" асуудал арилна</td></tr>
+    <tr><td>Isolation</td><td>Загвар бүр тусдаа орчинд</td></tr>
+    <tr><td>Хурдан deploy</td><td>Нэг командаар ажиллуулна</td></tr>
+    <tr><td>Version control</td><td>Image бүрийг tag-лэнэ, rollback боломжтой</td></tr>
+    <tr><td>Scale</td><td>Хялбараар олшруулна</td></tr>
+  </table>
+</div>
+
+<!-- 14 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <h2>Scaling AI Services</h2>
+  </div>
+  <pre>Level 1 — Ганц сервер:
+  [Load Balancer] → [GPU Server 1]
+
+Level 2 — Хэвтээ scale:
+  [Load Balancer] → [GPU Server 1]
+                  → [GPU Server 2]
+                  → [GPU Server 3]
+
+Level 3 — Авто scale:
+  [Load Balancer] → [GPU Server 1]  ← хэвийн
+       ↑          → [GPU Server 2]  ← ачаалал ихэссэн
+  [Auto Scaler]   → [GPU Server 3]  ← пик үед нэмнэ</pre>
+  <div class="box box-info"><strong>Ялгаа</strong>
+    Хэвтээ scale (Horizontal): GPU сервер нэмэх — зардал нэмэгдэнэ<br>
+    Босоо scale (Vertical): GPU-г дараагийн үеийнхтэй солих — хязгаар бий
+  </div>
+</div>
+
+<!-- 15 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <h2>Kubernetes Basics</h2>
+  </div>
+  <pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yolo-service
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+      - name: yolo
+        image: myregistry/yolo-service:v1.2
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+            memory: "16Gi"
+        ports:
+        - containerPort: 8000</pre>
+  <table>
+    <tr><th>Ойлголт</th><th>Тайлбар</th></tr>
+    <tr><td>Pod</td><td>Нэг container (нэг загварын instance)</td></tr>
+    <tr><td>Deployment</td><td>Pod-уудыг удирдах</td></tr>
+    <tr><td>Service</td><td>Pod-уудад traffic чиглүүлэх</td></tr>
+    <tr><td>HPA</td><td>Авто scale (CPU/GPU load-оос)</td></tr>
+    <tr><td>Node</td><td>Бодит сервер машин</td></tr>
+  </table>
+</div>
+
+<!-- 16 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">16</div>
+    <h2>Архитектурын зөвлөмж</h2>
+  </div>
+
+  <p><strong>YOLO Detection Service</strong></p>
+  <pre>[Client] → [Nginx] → [FastAPI] → [Redis Queue] → [YOLO Workers ×3]
+                          ↓                              ↓
+                    [Rate Limiter]            [Result Cache (Redis)]
+
+Сервер: RTX 3090 (24GB) / A10G
+Target latency: &lt;100мс  |  Throughput: 500+ req/s</pre>
+
+  <p><strong>Whisper Transcription Service</strong></p>
+  <pre>[Client] → [API Gateway] → [FastAPI] → [Celery Queue]
+                                              ↓
+                                   [Whisper Worker 1] (GPU)
+                                   [Whisper Worker 2] (GPU)
+                                              ↓
+                                   [S3 Result Storage]
+
+Сервер: 2× A10G (24GB each)  |  Async: job_id → polling</pre>
+
+  <p><strong>Qwen/VLM Chatbot Service</strong></p>
+  <pre>[Client] → [WebSocket/SSE] → [FastAPI] → [vLLM Server]
+                                                ↓
+                                       [Qwen 7B, 4bit, GPU]
+                                                ↓
+                                       [Streaming tokens → SSE]
+
+Сервер: A100 40GB / RTX 4090  |  Concurrency: 5–20 ярилцлага</pre>
+</div>
+
+<!-- 17 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">17</div>
+    <h2>Серверийн тодорхойлолт</h2>
+  </div>
+  <table>
+    <tr><th></th><th>Жижиг (500/өдөр)</th><th>Дунд (10,000/өдөр)</th><th>Том (100,000+/өдөр)</th></tr>
+    <tr><td>CPU</td><td>Ryzen 9 7900X</td><td>AMD EPYC 7543</td><td>Dual EPYC 9654</td></tr>
+    <tr><td>RAM</td><td>64 GB</td><td>256 GB</td><td>1 TB</td></tr>
+    <tr><td>GPU</td><td>1× RTX 4090 (24GB)</td><td>4× A10G (24GB)</td><td>8× A100 (80GB)</td></tr>
+    <tr><td>SSD</td><td>2 TB NVMe</td><td>8 TB NVMe</td><td>32 TB NVMe</td></tr>
+    <tr><td>Үнэ (худалдаж авах)</td><td>~$5,000</td><td>~$50,000</td><td>~$500,000+</td></tr>
+    <tr><td>Үнэ (cloud/цаг)</td><td>$0.5/цаг</td><td>$16/цаг</td><td>$32/цаг</td></tr>
+  </table>
+</div>
+
+<!-- 18 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">18</div>
+    <h2>Production Best Practices</h2>
+  </div>
+  <ul>
+    <li><strong>Model warm-up:</strong> Сервер асаахад загварт хуурамч хүсэлт явуулж дулаацуул — эхний хүсэлт удаан байдаг (JIT compilation)</li>
+    <li><strong>Health check endpoint:</strong> <code>GET /health → {"status": "ok", "gpu_memory": "6.2/16 GB"}</code></li>
+    <li><strong>Graceful shutdown:</strong> Одоогийн хүсэлтийг дуусгасны дараа зогсоо</li>
+    <li><strong>Request timeout:</strong> 30–120 секундийн хязгаар тавь</li>
+    <li><strong>Input validation:</strong> Зургийн хэмжээ, формат шалга. Max file size хязгаарла</li>
+    <li><strong>GPU memory monitoring:</strong> <code>torch.cuda.memory_allocated()</code> байнга хяна</li>
+    <li><strong>Logging:</strong> Request ID, inference time, GPU usage бүгдийг log хий</li>
+    <li><strong>Model versioning:</strong> v1.0, v1.1 гэж тагла, rollback боломжтой байлга</li>
+  </ul>
+</div>
+
+<!-- 19 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">19</div>
+    <h2>Нийтлэг алдаа ба Bottleneck</h2>
+  </div>
+  <table>
+    <tr><th>Алдаа</th><th>Шалтгаан</th><th>Засал</th></tr>
+    <tr><td>OOM (Out of Memory)</td><td>VRAM хэтэрсэн</td><td>Quantization, batch size бага</td></tr>
+    <tr><td>Удаан latency</td><td>CPU preprocessing</td><td>GPU preprocessing, DALI</td></tr>
+    <tr><td>Timeout</td><td>Загвар хэт удаан</td><td>Streaming response, async</td></tr>
+    <tr><td>Cold start</td><td>Загвар ачаалах хугацаа</td><td>Keep-warm strategy</td></tr>
+    <tr><td>Memory leak</td><td>Tensor cache цэвэрлэхгүй</td><td>torch.cuda.empty_cache()</td></tr>
+    <tr><td>Concurrency crash</td><td>Thread-safe биш код</td><td>Lock / process isolation</td></tr>
+    <tr><td>Disk bottleneck</td><td>Загвар удаан уншина</td><td>RAM-д pre-load, NVMe SSD</td></tr>
+  </table>
+</div>
+
+<!-- 20 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">20</div>
+    <h2>GPU Monitoring</h2>
+  </div>
+  <pre>watch -n 1 nvidia-smi
+
++-----------------------------------------------------------------------------+
+| GPU  Name        | Bus-Id     | Volatile Uncorr. ECC                       |
+|   0  A100-SXM4   | 00000000:3B| Off                                        |
++-------------------------------+----------------------+----------------------+
+| GPU Util: 87%     | Memory: 38421MiB / 40960MiB                           |
+| Temp: 72C         | Power: 380W / 400W                                     |
++-----------------------------------------------------------------------------+</pre>
+  <p><strong>Production monitoring stack:</strong></p>
+  <pre>[GPU Metrics]    → [DCGM Exporter] → [Prometheus] → [Grafana]
+[API Metrics]    → [Prometheus]    →       ↑
+[System Metrics] → [Node Exporter] →       ↑</pre>
+  <table>
+    <tr><th>Alert нөхцөл</th><th>Утга</th><th>Арга хэмжээ</th></tr>
+    <tr><td>GPU Util</td><td>&gt;95%</td><td>Scale out хийх</td></tr>
+    <tr><td>VRAM</td><td>&gt;90%</td><td>OOM аюул — шалгах</td></tr>
+    <tr><td>Temp</td><td>&gt;85°C</td><td>Хөргөлт шалгах</td></tr>
+    <tr><td>Latency p99</td><td>&gt;5 сек</td><td>Bottleneck байна</td></tr>
+    <tr><td>Error rate</td><td>&gt;1%</td><td>Нэн даруй шалгах</td></tr>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- Summary -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:#22c55e">✓</div>
+    <h2>Нэгтгэл — Шийдвэр гаргах хүснэгт</h2>
+  </div>
+  <table>
+    <tr><th>Загвар</th><th>Стек</th><th>GPU</th></tr>
+    <tr><td>YOLO/Detection</td><td>FastAPI + Redis + Batch 16+</td><td>RTX 3090 / A10G</td></tr>
+    <tr><td>Whisper/Audio</td><td>FastAPI + Celery + Async</td><td>A10G / A100</td></tr>
+    <tr><td>LLM/VLM</td><td>vLLM + Streaming + Queue</td><td>A100 / H100</td></tr>
+  </table>
+  <table>
+    <tr><th>Хэрэглэгчийн тоо</th><th>Архитектур</th></tr>
+    <tr><td>&lt;100/өдөр</td><td>1 GPU сервер, Docker</td></tr>
+    <tr><td>&lt;10,000/өдөр</td><td>2–4 GPU, Kubernetes</td></tr>
+    <tr><td>&gt;100,000/өдөр</td><td>Multi-node cluster, CDN</td></tr>
+  </table>
+  <table>
+    <tr><th>Бюджет</th><th>Сонголт</th><th>Зардал</th></tr>
+    <tr><td>Хямд</td><td>RTX 4090, Vast.ai / RunPod</td><td>$0.2–0.5/цаг</td></tr>
+    <tr><td>Дунд</td><td>A10G, AWS / GCP</td><td>$2–8/цаг</td></tr>
+    <tr><td>Дээд</td><td>A100/H100, Reserved instance</td><td>$10–30/цаг</td></tr>
+  </table>
+</div>
+
+<div class="footer">
+  AI ЗАГВАРЫГ PRODUCTION SERVICE БОЛГОН DEPLOY ХИЙХ — ТЕХНИКИЙН ГАРЫН АВЛАГА &nbsp;·&nbsp; 2026
+</div>
+
+<script>
+  // Автоматаар print dialog нээх (PDF хэлбэрээр хадгалахын тулд)
+  // Хэрэв хэрэгтэй бол доорх мөрийн comment-г авна уу:
+  // window.onload = () => window.print();
+</script>
+</body>
+</html>

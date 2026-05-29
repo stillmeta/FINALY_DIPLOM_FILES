@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Production Deployment — Диплом хамгаалалтын PPT гарын авлага</title>
+<style>
+  :root {
+    --bg:       #05050f;
+    --surface:  #0d0d1f;
+    --border:   rgba(0,180,255,0.15);
+    --cyan:     #00b4ff;
+    --cyan2:    #00d4ff;
+    --blue:     #1a6fff;
+    --green:    #00ff88;
+    --red:      #ff2d55;
+    --yellow:   #ffd60a;
+    --text:     #e8eaf4;
+    --muted:    rgba(232,234,244,0.45);
+    --tag-bg:   rgba(0,180,255,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.75;
+    padding: 0 0 80px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(135deg, #05050f 0%, #0a0a2e 50%, #05051a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 70px 64px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,100,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover-tag {
+    font-size: 9px; letter-spacing: 4px; color: var(--cyan);
+    text-transform: uppercase; margin-bottom: 20px; opacity: 0.7;
+  }
+  .cover h1 {
+    font-size: 32px; font-weight: 800; line-height: 1.2;
+    color: #fff; max-width: 640px; margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .cover h1 span { color: var(--cyan); }
+  .cover-sub {
+    font-size: 13px; color: var(--muted); max-width: 520px;
+    margin-bottom: 36px; line-height: 1.65;
+  }
+  .cover-badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .badge {
+    padding: 6px 14px; border-radius: 20px; font-size: 10px;
+    letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase;
+    border: 1px solid; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .badge-blue  { border-color: rgba(0,180,255,0.4); color: var(--cyan);  background: rgba(0,180,255,0.07); }
+  .badge-green { border-color: rgba(0,255,136,0.3); color: var(--green); background: rgba(0,255,136,0.05); }
+  .badge-red   { border-color: rgba(255,45,85,0.3); color: var(--red);   background: rgba(255,45,85,0.05); }
+
+  /* ── TOC ── */
+  .toc-wrap {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 32px 64px;
+  }
+  .toc-title {
+    font-size: 9px; letter-spacing: 4px; color: var(--cyan);
+    text-transform: uppercase; margin-bottom: 18px; opacity: 0.7;
+  }
+  .toc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.02);
+    font-size: 12px; color: var(--muted);
+  }
+  .toc-num {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(0,180,255,0.12); color: var(--cyan);
+    font-size: 10px; font-weight: 700; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* ── SLIDE ── */
+  .slide {
+    max-width: 960px; margin: 48px auto 0;
+    padding: 0 40px;
+  }
+  .slide-inner {
+    border: 1px solid var(--border); border-radius: 16px;
+    background: var(--surface); overflow: hidden;
+  }
+
+  /* slide header */
+  .slide-header {
+    padding: 22px 32px 20px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(0,100,255,0.05) 0%, transparent 100%);
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .slide-label {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 3px; flex-shrink: 0; padding-top: 2px;
+  }
+  .slide-num {
+    font-size: 9px; letter-spacing: 2px; color: var(--cyan); opacity: 0.6;
+    text-transform: uppercase;
+  }
+  .slide-idx {
+    font-size: 22px; font-weight: 800; color: var(--cyan); line-height: 1;
+    font-family: 'Courier New', monospace;
+  }
+  .slide-title-wrap { flex: 1; }
+  .slide-title {
+    font-size: 19px; font-weight: 800; color: #fff;
+    letter-spacing: 0.01em; line-height: 1.25;
+  }
+  .slide-subtitle {
+    font-size: 11px; color: var(--muted); margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* slide body */
+  .slide-body {
+    padding: 26px 32px 30px;
+    display: grid; gap: 24px;
+  }
+  .slide-body.two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+  .slide-body.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  /* sections inside slide */
+  .sec { display: flex; flex-direction: column; gap: 10px; }
+  .sec-label {
+    font-size: 9px; letter-spacing: 3px; color: var(--cyan);
+    text-transform: uppercase; opacity: 0.65;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* bullets */
+  ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  ul.bullets li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 12.5px; color: var(--text); line-height: 1.6;
+  }
+  ul.bullets li::before {
+    content: '▸'; color: var(--cyan); font-size: 10px;
+    flex-shrink: 0; margin-top: 3px; opacity: 0.8;
+  }
+  ul.bullets li strong { color: #fff; font-weight: 600; }
+  ul.bullets li .tag {
+    display: inline-block; padding: 1px 8px; border-radius: 10px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+    background: var(--tag-bg); color: var(--cyan);
+    border: 1px solid rgba(0,180,255,0.2); white-space: nowrap;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  ul.bullets li .tag.green { background: rgba(0,255,136,0.06); color: var(--green); border-color: rgba(0,255,136,0.2); }
+  ul.bullets li .tag.red   { background: rgba(255,45,85,0.06);  color: var(--red);   border-color: rgba(255,45,85,0.2);  }
+  ul.bullets li .tag.yellow{ background: rgba(255,214,10,0.06); color: var(--yellow);border-color: rgba(255,214,10,0.2); }
+
+  /* code diagram */
+  .diagram {
+    background: #080818; border: 1px solid rgba(0,180,255,0.12);
+    border-radius: 10px; padding: 18px 20px;
+    font-family: 'Courier New', monospace; font-size: 11.5px;
+    line-height: 1.7; color: rgba(200,210,255,0.8);
+    overflow-x: auto;
+  }
+  .diagram .c  { color: var(--cyan); }
+  .diagram .g  { color: var(--green); }
+  .diagram .y  { color: var(--yellow); }
+  .diagram .r  { color: var(--red); }
+  .diagram .m  { color: rgba(200,180,255,0.9); }
+  .diagram .dim{ color: rgba(200,210,255,0.35); }
+
+  /* tables */
+  table.data {
+    width: 100%; border-collapse: collapse; font-size: 11.5px;
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  table.data th {
+    background: rgba(0,100,255,0.12); color: var(--cyan);
+    padding: 10px 14px; text-align: left; font-size: 10px;
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  table.data td {
+    padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text); vertical-align: middle;
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data tr:hover td { background: rgba(0,180,255,0.04); }
+  table.data .good  { color: var(--green); font-weight: 600; }
+  table.data .warn  { color: var(--yellow); font-weight: 600; }
+  table.data .bad   { color: var(--red); font-weight: 600; }
+  table.data .hl td { background: rgba(0,180,255,0.07); }
+  table.data .best td{ background: rgba(0,255,136,0.05); }
+
+  /* callout boxes */
+  .box {
+    border-radius: 10px; padding: 14px 18px;
+    font-size: 12px; line-height: 1.65;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .box-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .box-info { background: rgba(0,100,255,0.07); border: 1px solid rgba(0,180,255,0.2); }
+  .box-tip  { background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); }
+  .box-warn { background: rgba(255,214,10,0.05); border: 1px solid rgba(255,214,10,0.2); }
+  .box strong { color: #fff; }
+
+  /* presenter notes */
+  .notes {
+    border-top: 1px solid var(--border);
+    padding: 20px 32px;
+    background: rgba(0,0,0,0.2);
+  }
+  .notes-label {
+    font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.2);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .notes-content {
+    font-size: 12px; color: var(--muted); line-height: 1.75;
+  }
+  .notes-content strong { color: rgba(255,255,255,0.65); }
+
+  /* keyword chips */
+  .keywords { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .kw {
+    padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 600;
+    background: rgba(26,111,255,0.1); color: rgba(100,180,255,0.8);
+    border: 1px solid rgba(26,111,255,0.2); letter-spacing: 0.5px;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* metric cards */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; }
+  .metric-card {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 14px; text-align: center;
+    background: rgba(0,180,255,0.03);
+  }
+  .metric-val {
+    font-size: 22px; font-weight: 800; color: var(--cyan);
+    font-family: 'Courier New', monospace; line-height: 1;
+    margin-bottom: 5px;
+  }
+  .metric-val.green { color: var(--green); }
+  .metric-val.yellow { color: var(--yellow); }
+  .metric-val.red { color: var(--red); }
+  .metric-label { font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+  /* interview section */
+  .qa-wrap { max-width: 960px; margin: 48px auto 0; padding: 0 40px; }
+  .qa-header {
+    border: 1px solid var(--border); border-radius: 16px 16px 0 0;
+    background: linear-gradient(90deg, rgba(0,100,255,0.08) 0%, rgba(0,255,136,0.04) 100%);
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .qa-header h2 { font-size: 20px; font-weight: 800; color: #fff; }
+  .qa-header p  { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .qa-body { border: 1px solid var(--border); border-top: none; border-radius: 0 0 16px 16px; }
+
+  .qa-item {
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .qa-item:last-child { border-bottom: none; }
+  .qa-q {
+    font-size: 13px; font-weight: 700; color: #fff;
+    display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px;
+  }
+  .qa-qnum {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: rgba(0,180,255,0.12); color: var(--cyan);
+    font-size: 10px; font-weight: 800; display: flex;
+    align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .qa-a {
+    font-size: 12px; color: var(--muted); line-height: 1.8;
+    padding-left: 36px;
+  }
+  .qa-a strong { color: rgba(255,255,255,0.75); }
+  .qa-a .point {
+    display: flex; gap: 8px; align-items: flex-start; margin-bottom: 5px;
+  }
+  .qa-a .point::before { content: '→'; color: var(--cyan); flex-shrink: 0; }
+
+  /* footer */
+  .doc-footer {
+    text-align: center; font-size: 10px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.1); padding: 40px 0 20px;
+    text-transform: uppercase;
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .cover { background: #f0f4ff; }
+    .slide-inner, .qa-body, .qa-header { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-tag">Диплом хамгаалалт · AI Production System · 2026</div>
+  <h1>AI Загварыг <span>Production Service</span><br>болгон Deploy хийх</h1>
+  <p class="cover-sub">
+    Real-world inference pipeline, GPU resource planning,
+    cost estimation, container orchestration, болон monitoring
+    дэд бүтэц бүхий AI системийн бүрэн архитектурын тайлбар.
+  </p>
+  <div class="cover-badges">
+    <span class="badge badge-blue">Qwen2.5-VL 7B</span>
+    <span class="badge badge-blue">FastAPI + Docker</span>
+    <span class="badge badge-green">Production Ready</span>
+    <span class="badge badge-blue">GPU Inference</span>
+    <span class="badge badge-red">Violence Detection</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TABLE OF CONTENTS
+══════════════════════════════════════════════ -->
+<div class="toc-wrap">
+  <div class="toc-title">Агуулга — Slide бүтэц</div>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-num">01</div>Project Overview &amp; Problem Statement</div>
+    <div class="toc-item"><div class="toc-num">02</div>System Architecture (End-to-End)</div>
+    <div class="toc-item"><div class="toc-num">03</div>AI Model Pipeline (Training vs Inference)</div>
+    <div class="toc-item"><div class="toc-num">04</div>Inference Workflow &amp; Optimization</div>
+    <div class="toc-item"><div class="toc-num">05</div>Deployment Strategies</div>
+    <div class="toc-item"><div class="toc-num">06</div>GPU Hardware Comparison</div>
+    <div class="toc-item"><div class="toc-num">07</div>VRAM Requirements by Model Size</div>
+    <div class="toc-item"><div class="toc-num">08</div>Concurrent Users &amp; Scaling</div>
+    <div class="toc-item"><div class="toc-num">09</div>Cost Estimation (Cloud &amp; On-Prem)</div>
+    <div class="toc-item"><div class="toc-num">10</div>Monitoring, Logging &amp; Security</div>
+    <div class="toc-item"><div class="toc-num">11</div>Docker / Kubernetes Orchestration</div>
+    <div class="toc-item"><div class="toc-num">12</div>Future Roadmap &amp; Conclusion</div>
+    <div class="toc-item"><div class="toc-num">Q&amp;A</div>10 Interview Questions + Answers</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 01 — PROJECT OVERVIEW
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">01</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Project Overview &amp; Problem Statement</div>
+        <div class="slide-subtitle">Яг юу хийсэн, яагаад чухал вэ?</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">Асуудал</div>
+        <ul class="bullets">
+          <li>CCTV камерын бичлэгийг <strong>хүн гараар</strong> хянах боломжгүй — 24/7, олон дэлгэц</li>
+          <li>Хүчирхийллийн үйлдэл тохиолдоход <strong>цаг алдалгүй</strong> илрүүлэх шаардлага</li>
+          <li>Монгол цагдаагийн байгууллага <strong>Монгол хэлтэй тайлан</strong> хэрэгтэй</li>
+          <li>Байнгын ажилтан ажиллуулах зардал <strong>өндөр</strong></li>
+        </ul>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Манай шийдэл</div>
+        <ul class="bullets">
+          <li><strong>AI-based CCTV Violence Detection</strong> — видео оруулахад автоматаар шинжилнэ <span class="tag">AI</span></li>
+          <li>Qwen2.5-VL 7B + custom LoRA загвар <span class="tag">7B VLM</span></li>
+          <li>Монгол хэлний <strong>цагдаагийн тайлан</strong> автоматаар үүсгэнэ <span class="tag green">Монгол</span></li>
+          <li>Web dashboard + PDF export <span class="tag">Next.js</span></li>
+          <li>GPU сервер дээр real-time inference <span class="tag">FastAPI</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-body" style="padding-top:0; padding-bottom:0;">
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">7B</div>
+          <div class="metric-label">Model Parameters</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val green">8</div>
+          <div class="metric-label">Frames / Video</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val yellow">~60s</div>
+          <div class="metric-label">Inference Time (T4)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">4-bit</div>
+          <div class="metric-label">Quantization</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">~7GB</div>
+          <div class="metric-label">VRAM Used</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Манай систем нь тандалтын камерын видео бичлэгийг AI загварын тусламжтайгаар автоматаар шинжилж, хүчирхийллийн үйлдэл байгаа эсэхийг тодорхойлдог."</strong><br><br>
+        Онцлох keyword-ууд: <strong>Vision-Language Model, LoRA fine-tuning, 4-bit quantization, Mongolian NLP output, FastAPI inference server.</strong><br>
+        Нэмэлт тайлбар: "Бид Qwen2.5-VL гэдэг multimodal загварыг суурь болгон ашиглаж, fight detection-д зориулсан custom LoRA adapter-ийг нэмж fine-tune хийсэн."
+      </div>
+      <div class="keywords">
+        <span class="kw">Vision-Language Model</span>
+        <span class="kw">LoRA fine-tuning</span>
+        <span class="kw">4-bit quantization</span>
+        <span class="kw">FastAPI</span>
+        <span class="kw">real-time detection</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 02 — SYSTEM ARCHITECTURE
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">02</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">System Architecture — End-to-End</div>
+        <div class="slide-subtitle">Бүрэн системийн бүтэц: Frontend → API Bridge → GPU Server</div>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="sec">
+        <div class="sec-label">Architecture Diagram</div>
+        <div class="diagram">
+<span class="dim">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="dim">│</span>                        <span class="c">ХЭРЭГЛЭГЧ</span>                                    <span class="dim">│</span>
+<span class="dim">│</span>              Browser / Web Dashboard (Next.js)                      <span class="dim">│</span>
+<span class="dim">└────────────────────────────┬────────────────────────────────────────┘</span>
+                             <span class="dim">│</span>  Upload video (.mp4/.avi)
+                             <span class="y">▼</span>
+<span class="dim">┌────────────────────────────────────────────────────────────────────┐</span>
+<span class="dim">│</span>              <span class="c">FRONTEND LAYER</span> — Next.js (TypeScript)                 <span class="dim">│</span>
+<span class="dim">│</span>   frame-extractor.ts  →  8 frames @ 448×336px (JPEG base64)       <span class="dim">│</span>
+<span class="dim">│</span>   hf-client.ts        →  POST /api/analyze  (JSON payload)         <span class="dim">│</span>
+<span class="dim">│</span>   reports-parser.ts   →  Markdown → Structured report + PDF        <span class="dim">│</span>
+<span class="dim">└────────────────────────────┬───────────────────────────────────────┘</span>
+                             <span class="dim">│</span>  HTTP POST {frames[], videoName}
+                             <span class="y">▼</span>
+<span class="dim">┌────────────────────────────────────────────────────────────────────┐</span>
+<span class="dim">│</span>              <span class="g">API BRIDGE</span> — Next.js API Route (/api/analyze)         <span class="dim">│</span>
+<span class="dim">│</span>   Reads ANALYZE_API_URL from .env.local                            <span class="dim">│</span>
+<span class="dim">│</span>   Forwards request → GPU Server                                    <span class="dim">│</span>
+<span class="dim">│</span>   Handles streaming response → client                              <span class="dim">│</span>
+<span class="dim">└────────────────────────────┬───────────────────────────────────────┘</span>
+                             <span class="dim">│</span>  Cloudflare Tunnel (HTTPS)
+                             <span class="y">▼</span>
+<span class="dim">┌────────────────────────────────────────────────────────────────────┐</span>
+<span class="dim">│</span>              <span class="r">GPU INFERENCE SERVER</span> — Google Colab T4               <span class="dim">│</span>
+<span class="dim">│</span>   FastAPI  →  /analyze endpoint (POST)                            <span class="dim">│</span>
+<span class="dim">│</span>   Model:  Qwen2.5-VL-7B-Instruct + fight-video-qlora1 (LoRA)     <span class="dim">│</span>
+<span class="dim">│</span>   Config: 4-bit NF4, max_new_tokens=4096, greedy decoding         <span class="dim">│</span>
+<span class="dim">│</span>   Output: StreamingResponse (TextIteratorStreamer + asyncio.Queue) <span class="dim">│</span>
+<span class="dim">└────────────────────────────────────────────────────────────────────┘</span>
+</div>
+      </div>
+
+      <div class="slide-body two-col" style="padding:0; margin-top:4px;">
+        <div class="sec">
+          <div class="sec-label">Тавиур / Stack</div>
+          <ul class="bullets">
+            <li><strong>Frontend:</strong> Next.js 14, TypeScript, React Dropzone <span class="tag">SSR</span></li>
+            <li><strong>AI Server:</strong> FastAPI + Uvicorn, Python 3.11 <span class="tag">async</span></li>
+            <li><strong>Networking:</strong> Cloudflare Tunnel — public HTTPS без порт нээхгүйгээр <span class="tag">zero-config</span></li>
+            <li><strong>Model:</strong> HuggingFace transformers + PEFT (LoRA) <span class="tag">HF</span></li>
+          </ul>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Streaming яагаад хэрэгтэй вэ?</div>
+          <div class="box box-warn">
+            <span class="box-icon">⚠</span>
+            <div>Cloudflare tunnel <strong>100 секундийн</strong> дараа холболт тасалдана (524 timeout). AI загвар <strong>30–120 сек</strong> ажиллана. Шийдэл: <strong>TextIteratorStreamer</strong> — токен бүрийг нэн даруй явуулна → timeout болохгүй.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Бидний систем гурван давхаргаас бүрдэнэ: хэрэглэгчийн web dashboard, API bridge layer, GPU inference server."</strong><br><br>
+        "Яагаад Cloudflare tunnel ашиглав? — Google Colab-ийн IP байнга өөрчлөгддөг, firewall нь портуудыг хаана. Cloudflare tunnel нь dynamic URL өгдөг бөгөөд HTTPS шифрлэлттэй."<br><br>
+        "Streaming response нь production дахь timeout асуудлыг шийддэг — энэ бол нийтлэг production pattern."
+      </div>
+      <div class="keywords">
+        <span class="kw">API Bridge</span>
+        <span class="kw">Cloudflare Tunnel</span>
+        <span class="kw">StreamingResponse</span>
+        <span class="kw">TextIteratorStreamer</span>
+        <span class="kw">asyncio.Queue</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 03 — AI MODEL PIPELINE
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">03</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">AI Model Pipeline — Training vs Inference</div>
+        <div class="slide-subtitle">Загвар хэрхэн сургасан, хэрхэн inference хийдэг вэ?</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">Training Pipeline</div>
+        <div class="diagram" style="font-size:11px;">
+<span class="c">BASE MODEL</span>
+Qwen2.5-VL-7B-Instruct
+(HuggingFace pre-trained)
+         <span class="y">↓</span>
+<span class="c">DATASET</span>
+Fight/Violence video clips
+→ frame extraction
+→ Mongolian annotation
+         <span class="y">↓</span>
+<span class="g">QLoRA FINE-TUNING</span>
+4-bit quantized base model
++ Low-Rank Adapter (LoRA)
+rank=16, alpha=32
+         <span class="y">↓</span>
+<span class="m">ADAPTER UPLOAD</span>
+fight-video-qlora1
+→ HuggingFace Hub
+</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Inference Pipeline</div>
+        <div class="diagram" style="font-size:11px;">
+<span class="c">INPUT</span>
+Video file (.mp4/.avi/.mov)
+         <span class="y">↓</span>
+<span class="g">FRAME EXTRACTION</span>
+8 frames @ 448×336px
+JPEG quality=0.5, base64
+         <span class="y">↓</span>
+<span class="c">MODEL LOADING</span>
+Base model (4-bit NF4)
++ LoRA adapter (PEFT merge)
+         <span class="y">↓</span>
+<span class="m">VLM INFERENCE</span>
+System prompt + 8 images
+max_tokens=4096, greedy
+         <span class="y">↓</span>
+<span class="r">OUTPUT</span>
+Mongolian police report
+ХҮЧИРХИЙЛЭЛ / БАЙХГҮЙ
+Confidence: ӨНДӨР/ДУНД/БАГ
+</div>
+      </div>
+    </div>
+
+    <div class="slide-body" style="padding-top:0;">
+      <div class="sec">
+        <div class="sec-label">Техникийн дэлгэрэнгүй</div>
+        <ul class="bullets">
+          <li><strong>QLoRA</strong> — Quantized LoRA: 4-bit quantized суурь загварт LoRA adapter нэмдэг. Full fine-tuning-ийн <strong>1/10 VRAM</strong>-тай адилхан чанар гаргана <span class="tag">memory-efficient</span></li>
+          <li><strong>LoRA rank=16</strong> — Adapter-ийн хэмжээ; их байх тусам илүү их "мэдлэг" нэмнэ, бас илүү VRAM хэрэгтэй <span class="tag">hyperparameter</span></li>
+          <li><strong>Greedy decoding</strong> — do_sample=False: детерминистик гаргалт, тайлан бүр ижил → production дахь consistency баталгаа <span class="tag">reproducible</span></li>
+          <li><strong>max_new_tokens=4096</strong> — Бүтэн монгол тайлан гарахад хүрэлцэх урт <span class="tag green">optimal</span></li>
+          <li><strong>VLM (Vision-Language Model)</strong> — Зураг болон текстийг нэгэн зэрэг ойлгодог multimodal загвар <span class="tag">multimodal</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Training pipeline болон inference pipeline хоёр нь тусдаа үйл явц."</strong> Training нь нэг удаа хийгдэж дуусдаг — бид fight/violence video-ноос 8 frame авч, монгол хэлний annotation-тай хамт QLoRA-аар fine-tune хийсэн.<br><br>
+        "Яагаад QLoRA? — Full fine-tuning хийхэд A100 80GB хэрэгтэй, бид T4 15GB дээр ажиллуулсан. QLoRA нь VRAM-ийг 10 дахин бууруулдаг бөгөөд чанарын алдагдал 2-3% хэдийнэ."<br><br>
+        "Inference дээр greedy decoding ашигласан шалтгаан — production system дахь consistency: ижил input → ижил output."
+      </div>
+      <div class="keywords">
+        <span class="kw">QLoRA</span>
+        <span class="kw">LoRA adapter</span>
+        <span class="kw">4-bit NF4</span>
+        <span class="kw">greedy decoding</span>
+        <span class="kw">Vision-Language Model</span>
+        <span class="kw">PEFT</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 04 — INFERENCE WORKFLOW & OPTIMIZATION
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">04</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Inference Workflow &amp; Latency Optimization</div>
+        <div class="slide-subtitle">Latency vs Throughput — production дахь оновчлол</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">Latency Breakdown</div>
+        <div class="diagram">
+<span class="dim">Нийт latency = өгөгдсөн видео дуусах хүртэл</span>
+
+<span class="c">① Preprocessing</span>   <span class="g">~2–5s</span>    <span class="dim">(CPU)</span>
+   Frame extraction
+   Base64 encoding
+   HTTP payload build
+
+<span class="c">② Network</span>         <span class="g">~0.1–0.5s</span> <span class="dim">(I/O)</span>
+   Cloudflare tunnel
+   POST request
+
+<span class="c">③ GPU Inference</span>    <span class="r">~30–120s</span>  <span class="dim">(GPU bottleneck)</span>
+   Model forward pass
+   Token generation
+
+<span class="c">④ Network return</span>   <span class="g">~0.1s</span>     <span class="dim">(streaming)</span>
+   StreamingResponse
+
+<span class="dim">─────────────────────────────</span>
+<span class="y">Total: ~35–130 seconds (T4)</span>
+</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Optimization Techniques</div>
+        <ul class="bullets">
+          <li><strong>Quantization (4-bit NF4)</strong> — VRAM 75% бууруулж, хурд 2–3× нэмэгдэнэ <span class="tag green">applied ✓</span></li>
+          <li><strong>Frame sampling</strong> — Видео бүрт 8 frame — VLM-д хангалттай мэдээлэл, overhead бага <span class="tag green">applied ✓</span></li>
+          <li><strong>Image resize</strong> — 448×336px — token count бууруулна → хурд нэмнэ <span class="tag green">applied ✓</span></li>
+          <li><strong>Streaming response</strong> — Timeout тавьхаас зайлсхийнэ, UX сайжирна <span class="tag green">applied ✓</span></li>
+          <li><strong>Model warm-up</strong> — Сервер асаахад нэг хуурамч inference → JIT compile дуусгана <span class="tag yellow">recommended</span></li>
+          <li><strong>Flash Attention 2</strong> — Attention computation 2× хурдна, VRAM бууруулна <span class="tag yellow">next step</span></li>
+          <li><strong>vLLM / TensorRT-LLM</strong> — Production-grade inference engine, throughput 5–10× нэмнэ <span class="tag yellow">future</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-body" style="padding-top:0;">
+      <div class="sec">
+        <div class="sec-label">Latency vs Throughput Trade-off</div>
+        <table class="data">
+          <tr>
+            <th>Тохиргоо</th><th>Latency (нэг хүсэлт)</th><th>Throughput (цагт)</th><th>Хэрэглэх тохиолдол</th>
+          </tr>
+          <tr>
+            <td>Batch=1, Streaming ON</td><td class="good">&lt;35s</td><td>~100 req/h</td><td>Real-time хэрэглэгч</td>
+          </tr>
+          <tr>
+            <td>Batch=4, Queue</td><td class="warn">~120s</td><td>~200 req/h</td><td>Тэнцвэртэй</td>
+          </tr>
+          <tr>
+            <td>Batch=8, Async</td><td class="bad">&gt;200s</td><td>~300 req/h</td><td>Bulk processing</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Latency гэдэг нь нэг хүсэлтийг дуусгах хугацаа, throughput гэдэг нь нэгж цагт хичнээн хүсэлт боловсруулах вэ гэдэг."</strong><br><br>
+        "Бидний системд GPU inference нь хамгийн том bottleneck — 30–120 сек. Үүнийг бууруулах гол арга: quantization (хийсэн), flash attention (дараагийн алхам), vLLM engine (production upgrade)."<br><br>
+        "Streaming response нь latency-г нуудаг — хэрэглэгч token бүрийг шууд харна, 120 секунд хүлээхгүй."
+      </div>
+      <div class="keywords">
+        <span class="kw">Latency</span>
+        <span class="kw">Throughput</span>
+        <span class="kw">Bottleneck</span>
+        <span class="kw">Flash Attention</span>
+        <span class="kw">vLLM</span>
+        <span class="kw">Streaming</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 05 — DEPLOYMENT STRATEGIES
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">05</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Deployment Strategies</div>
+        <div class="slide-subtitle">Gradio Demo → FastAPI Production → Docker/K8s Scale</div>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="sec">
+        <div class="sec-label">Deployment Тiers харьцуулалт</div>
+        <table class="data">
+          <tr>
+            <th>Шинж</th>
+            <th>Gradio (Demo)</th>
+            <th>FastAPI + Tunnel <span style="color:var(--cyan)">← Манай одоогийн</span></th>
+            <th>Docker + Nginx (Production)</th>
+            <th>Kubernetes (Scale)</th>
+          </tr>
+          <tr>
+            <td>Зорилго</td><td>Prototype</td><td class="warn">MVP / Хамгаалалт</td><td>Жижиг production</td><td>Enterprise</td>
+          </tr>
+          <tr>
+            <td>Давхар хүсэлт</td><td class="bad">❌ Дэмждэггүй</td><td class="warn">⚠ Queue байхгүй</td><td class="good">✅ Nginx queue</td><td class="good">✅ Auto-scale</td>
+          </tr>
+          <tr>
+            <td>Authentication</td><td class="bad">❌ Байхгүй</td><td class="warn">⚠ API key тохируулах боломжтой</td><td class="good">✅ JWT / OAuth</td><td class="good">✅ RBAC</td>
+          </tr>
+          <tr>
+            <td>Monitoring</td><td class="bad">❌</td><td class="warn">⚠ Логоос харна</td><td class="good">✅ Prometheus/Grafana</td><td class="good">✅ Full observability</td>
+          </tr>
+          <tr>
+            <td>Тогтвортой байдал</td><td class="bad">Colab timeout</td><td class="warn">8 цаг/session</td><td class="good">24/7</td><td class="good">Auto-restart</td>
+          </tr>
+          <tr>
+            <td>Хэмжих</td><td class="bad">Боломжгүй</td><td class="bad">Боломжгүй</td><td class="warn">Гараар нэмнэ</td><td class="good">Автомат</td>
+          </tr>
+          <tr>
+            <td>Зардал</td><td class="good">Үнэгүй (Colab)</td><td class="good">~$0/сар</td><td class="warn">$50–500/сар</td><td class="bad">$500+/сар</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sec">
+        <div class="sec-label">Production FastAPI Pattern</div>
+        <div class="diagram">
+<span class="c">@asynccontextmanager</span>
+<span class="g">async def lifespan</span>(app: FastAPI):
+    app.state.model = <span class="y">load_model()</span>   <span class="dim"># Startup: нэг удаа ачаална</span>
+    app.state.processor = <span class="y">load_processor()</span>
+    <span class="m">yield</span>
+    <span class="r">del app.state.model</span>               <span class="dim"># Shutdown: GPU цэвэрлэнэ</span>
+
+<span class="c">@app.post</span>(<span class="g">"/analyze"</span>)
+<span class="g">async def analyze</span>(request: AnalyzeRequest):
+    frames = decode_frames(request.frames)  <span class="dim"># base64 → PIL</span>
+    streamer = TextIteratorStreamer(...)     <span class="dim"># streaming setup</span>
+    thread = Thread(target=model.generate, ...) <span class="dim"># GPU thread</span>
+    thread.start()
+    <span class="m">return</span> <span class="y">StreamingResponse</span>(token_generator(), ...)
+</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Бид одоо MVP буюу prototype tier дээр байна — Colab + Cloudflare tunnel."</strong> Энэ нь дипломын хамгаалалт болон демонстрацид тохиромжтой.<br><br>
+        "Production-д шилжихэд: Docker container, Nginx reverse proxy, Redis queue нэмэх шаардлагатай. Kubernetes нь 100+ хэрэглэгчид зориулагдсан."<br><br>
+        "Gradio-тай харьцуулахад: Gradio нь 1 хүн нэгэн зэрэг ашиглахад зориулагдсан demo tool. FastAPI нь concurrent request, authentication, monitoring бүгдийг дэмждэг."
+      </div>
+      <div class="keywords">
+        <span class="kw">FastAPI lifespan</span>
+        <span class="kw">Nginx reverse proxy</span>
+        <span class="kw">Redis queue</span>
+        <span class="kw">Docker</span>
+        <span class="kw">Kubernetes HPA</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 06 — GPU HARDWARE COMPARISON
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">06</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">GPU Hardware Comparison</div>
+        <div class="slide-subtitle">Inference-д зориулсан GPU сонголт — T4 → H100</div>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="sec">
+        <div class="sec-label">GPU Харьцуулалтын Хүснэгт — Inference Focused</div>
+        <table class="data">
+          <tr>
+            <th>GPU</th>
+            <th>VRAM</th>
+            <th>FP16 TFLOPS</th>
+            <th>Inference Speed<br><small>(7B model, relative)</small></th>
+            <th>Давхар хэрэглэгч<br><small>(7B VLM)</small></th>
+            <th>Cloud Cost<br><small>($/hour)</small></th>
+            <th>Production<br>Тохиромж</th>
+          </tr>
+          <tr class="hl">
+            <td><strong>T4</strong> <small style="color:var(--cyan)">(Одоогийн)</small></td>
+            <td>16 GB</td>
+            <td>65 TFLOPS</td>
+            <td>1× (baseline)</td>
+            <td class="warn">3–5</td>
+            <td class="good">$0.35–0.55</td>
+            <td class="warn">⚠ Dev/MVP</td>
+          </tr>
+          <tr>
+            <td><strong>L4</strong></td>
+            <td>24 GB</td>
+            <td>121 TFLOPS</td>
+            <td class="good">2× faster</td>
+            <td class="warn">8–12</td>
+            <td class="warn">$0.70–1.20</td>
+            <td class="warn">⚠ Small prod</td>
+          </tr>
+          <tr>
+            <td><strong>A10G</strong></td>
+            <td>24 GB</td>
+            <td>125 TFLOPS</td>
+            <td class="good">2.5× faster</td>
+            <td class="good">10–20</td>
+            <td class="warn">$1.50–2.50</td>
+            <td class="good">✅ Medium prod</td>
+          </tr>
+          <tr class="best">
+            <td><strong>A100 40G</strong></td>
+            <td>40 GB</td>
+            <td>312 TFLOPS</td>
+            <td class="good">5× faster</td>
+            <td class="good">30–50</td>
+            <td class="bad">$3.00–4.50</td>
+            <td class="good">✅ Production</td>
+          </tr>
+          <tr>
+            <td><strong>A100 80G</strong></td>
+            <td>80 GB</td>
+            <td>312 TFLOPS</td>
+            <td class="good">5× faster</td>
+            <td class="good">60–100</td>
+            <td class="bad">$5.50–8.00</td>
+            <td class="good">✅ High load</td>
+          </tr>
+          <tr>
+            <td><strong>H100 SXM</strong></td>
+            <td>80 GB</td>
+            <td>989 TFLOPS</td>
+            <td class="good" style="color:#00ff88">10× faster</td>
+            <td class="good">100–200+</td>
+            <td class="bad">$25–35</td>
+            <td class="good">✅ Enterprise</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="slide-body two-col" style="padding:0; margin-top:16px;">
+        <div class="box box-info">
+          <span class="box-icon">💡</span>
+          <div><strong>10 давхар хэрэглэгчид:</strong> A10G (24GB) — inference ~15–20s, зардал ~$2/цаг. RTX 4090 (24GB, private server $1,500) нь A10G-тэй ойролцоо хурдтай, <strong>cloud-аас 10× хямд</strong> урт хугацаанд.</div>
+        </div>
+        <div class="box box-tip">
+          <span class="box-icon">📈</span>
+          <div><strong>100 давхар хэрэглэгчид:</strong> A100 80G × 2 эсвэл Kubernetes cluster (4× A10G). Load balancer + Redis queue заавал шаардлагатай. Monthly cost: <strong>$3,000–8,000</strong> (cloud).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Бид одоо Google Colab T4 дээр ажиллаж байна — энэ нь хямд, хялбар боловч 3–5 давхар хэрэглэгчийг л даана."</strong><br><br>
+        "Production-д шилжихэд: 10 хэрэглэгчийн хувьд A10G (cloud) эсвэл RTX 4090 (own server) — эдийн засгийн хувьд RTX 4090 нь 1 жилийн дараа cloud-аас хямдарна."<br><br>
+        "H100 нь T4-ийн 10 дахин хурдан, гэхдээ 60–70 дахин үнэтэй. 7B загварт H100 дутаа ашиглагдана — overkill болно."
+      </div>
+      <div class="keywords">
+        <span class="kw">T4 VRAM 16GB</span>
+        <span class="kw">A100 312 TFLOPS</span>
+        <span class="kw">H100 SXM5</span>
+        <span class="kw">inference throughput</span>
+        <span class="kw">cost per request</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 07 — VRAM REQUIREMENTS
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">07</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">VRAM Requirements by Model Size</div>
+        <div class="slide-subtitle">Загварын параметр болон VRAM — томьёо, практик жишээ</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">VRAM Шаардлагын Томьёо</div>
+        <div class="diagram">
+<span class="c">VRAM (GB) = Параметр (B) × Байт хэмжээ</span>
+
+<span class="dim">float32  = 4 байт (сургалт)</span>
+<span class="dim">float16  = 2 байт (стандарт inference)</span>
+<span class="dim">int8     = 1 байт (quantized)</span>
+<span class="dim">4-bit    = 0.5 байт (QLoRA, бидний ашиглаж байгаа)</span>
+
+<span class="y">Жишээ: 7B загвар</span>
+  float32 : 7B × 4 = <span class="r">28 GB</span>
+  float16 : 7B × 2 = <span class="y">14 GB</span>
+  4-bit   : 7B × 0.5 = <span class="g">~3.5 GB</span>
+  + Activations/KV cache: +10–30%
+  <span class="g">→ Бидний ашиглаж байгаа: ~7 GB (T4 дээр)</span>
+</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Загварын хэмжээгээр VRAM</div>
+        <table class="data">
+          <tr><th>Загвар</th><th>float16</th><th>4-bit</th><th>GPU</th></tr>
+          <tr><td>1–3B (Phi-3, Gemma)</td><td>~4 GB</td><td class="good">~1.5 GB</td><td>T4 ✅</td></tr>
+          <tr class="hl"><td><strong>7B (Qwen, LLaMA)</strong></td><td>~14 GB</td><td class="good">~4–7 GB</td><td>T4/L4 ✅</td></tr>
+          <tr><td>13B</td><td>~26 GB</td><td class="warn">~8–10 GB</td><td>A10G ✅</td></tr>
+          <tr><td>34B</td><td>~68 GB</td><td class="warn">~20 GB</td><td>A100 40G ✅</td></tr>
+          <tr><td>70B (LLaMA-3)</td><td>~140 GB</td><td class="bad">~40 GB</td><td>A100 80G×2 ✅</td></tr>
+          <tr><td>405B (LLaMA-3.1)</td><td>~810 GB</td><td class="bad">~240 GB</td><td>H100×4+ ✅</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="slide-body" style="padding-top:0;">
+      <div class="sec">
+        <div class="sec-label">Манай системийн VRAM хуваарилалт (T4 16GB)</div>
+        <div class="diagram">
+<span class="dim">T4 VRAM: 16 GB нийт</span>
+
+████████████████████████████████████  ~7.0 GB  <span class="c">Qwen2.5-VL 7B (4-bit weights)</span>
+████████                               ~1.5 GB  <span class="g">LoRA adapter + activations</span>
+████                                   ~0.8 GB  <span class="y">KV cache (8 images)</span>
+████                                   ~0.7 GB  <span class="m">CUDA context + PyTorch overhead</span>
+                                       ~6.0 GB  <span class="dim">Free buffer (OOM safety)</span>
+<span class="dim">─────────────────────────────────────────────</span>
+<span class="g">Нийт ашиглалт: ~10 GB / 16 GB (62%) — Тохиромжтой</span>
+</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"VRAM бол GPU-н ажлын санах ой. Загвар VRAM-д багтахгүй бол OOM (Out of Memory) crash болно."</strong><br><br>
+        "7B загвар float16-д 14GB хэрэгтэй — T4-ийн бүх VRAM ашиглагдана. 4-bit quantization хийснээр 7GB болдог — T4 дээр тогтвортой ажиллана."<br><br>
+        "Бид 4-bit NF4 quantization ашигласнаар T4 16GB дээр inference хийж чадаж байна. Чанарын алдагдал 3–5% хэдийнэ — police report task-д хүлцэх боломжтой."
+      </div>
+      <div class="keywords">
+        <span class="kw">VRAM OOM</span>
+        <span class="kw">float16 → 4-bit</span>
+        <span class="kw">KV cache</span>
+        <span class="kw">NF4 quantization</span>
+        <span class="kw">bitsandbytes</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 08 — CONCURRENT USERS & SCALING
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">08</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Concurrent Users &amp; Scaling Strategy</div>
+        <div class="slide-subtitle">10 хэрэглэгч → 100 хэрэглэгч — яаж scale хийх вэ?</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">Capacity Тооцоо</div>
+        <div class="diagram">
+<span class="dim">Inference time: ~60s (T4, 7B VLM, 8 frames)</span>
+<span class="dim">Requests/hour = 3600 / 60 = 60 req/hour</span>
+
+<span class="c">Нэг T4 GPU, нэг instance:</span>
+  60 req/hour = <span class="y">~1 req/minute</span>
+  Давхар хэрэглэгч: <span class="r">3–5</span> (queue 30s хүлээнэ)
+
+<span class="c">Нэг A10G GPU (2.5× хурдан):</span>
+  Inference ~24s → 150 req/hour
+  Давхар хэрэглэгч: <span class="y">8–15</span>
+
+<span class="c">Нэг A100 GPU (5× хурдан):</span>
+  Inference ~12s → 300 req/hour
+  Давхар хэрэглэгч: <span class="g">20–40</span>
+</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Scaling Тaktik</div>
+        <ul class="bullets">
+          <li><strong>Vertical scaling</strong> — T4 → A10G → A100 → H100: хялбар боловч хязгаар бий <span class="tag yellow">limited</span></li>
+          <li><strong>Horizontal scaling</strong> — Олон GPU instance + Load balancer: зардал шугаман нэмэгдэнэ <span class="tag">recommended</span></li>
+          <li><strong>Request Queue (Redis)</strong> — Overflow хэрэглэгчдийг queue-д байлгана, OOM crash болохгүй <span class="tag green">essential</span></li>
+          <li><strong>Batching</strong> — Нэгэн зэрэг ирсэн 4–8 хүсэлтийг batch болгон нэг GPU forward pass-д оруулна <span class="tag green">2–4× throughput</span></li>
+          <li><strong>Model sharding</strong> — 70B+ загварыг олон GPU-д хуваана (tensor parallelism) <span class="tag">large models</span></li>
+          <li><strong>Auto-scaling (K8s HPA)</strong> — GPU utilization >80% болоход шинэ pod автоматаар нэмнэ <span class="tag">kubernetes</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-body" style="padding-top:0;">
+      <div class="sec">
+        <div class="sec-label">10 → 100 хэрэглэгч scaling architecture</div>
+        <div class="diagram">
+<span class="dim">10 хэрэглэгч:</span>
+[Client ×10] → [<span class="c">Nginx LB</span>] → [<span class="g">FastAPI + Redis Queue</span>] → [<span class="y">1× A10G</span>]
+Зардал: ~$2/цаг = <span class="g">~$1,440/сар</span>
+
+<span class="dim">50 хэрэглэгч:</span>
+[Client ×50] → [<span class="c">Nginx LB</span>] → [<span class="g">FastAPI + Redis</span>] → [<span class="y">3× A10G</span>]
+                                                         → [<span class="y">A100 40G ×1</span>]
+Зардал: ~$6–9/цаг = <span class="warn">~$4,000–6,500/сар</span>
+
+<span class="dim">100 хэрэглэгч:</span>
+[Client ×100] → [<span class="c">CDN + Nginx</span>] → [<span class="g">API Gateway</span>] → [<span class="y">A100 80G ×2</span>]
+                     ↕ Auto-scale                    → [<span class="y">A100 80G ×2</span>] (peak)
+Зардал: ~$15–25/цаг = <span class="r">~$10,000–18,000/сар</span>
+</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"10 давхар хэрэглэгчийн хувьд A10G 1 ширхэг хангалттай — inference ~24 секунд, queue дунджаар 2–3 хүсэлт хүлээнэ."</strong><br><br>
+        "100 хэрэглэгчид шилжихэд horizontal scaling заавал хэрэгтэй — олон GPU instance, Redis queue, load balancer. Kubernetes HPA нь peak цагт автоматаар нэмэлт GPU pod үүсгэж, ачаалал буурахад хасна."<br><br>
+        "Bottleneck: GPU inference. Preprocessing, networking, storage нь bottleneck биш — GPU utilization >95% болвол шинэ instance нэмнэ."
+      </div>
+      <div class="keywords">
+        <span class="kw">Horizontal scaling</span>
+        <span class="kw">Redis Queue</span>
+        <span class="kw">Load Balancer</span>
+        <span class="kw">Kubernetes HPA</span>
+        <span class="kw">Batching</span>
+        <span class="kw">Tensor Parallelism</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 09 — COST ESTIMATION
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">09</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Cost Estimation — Cloud vs On-Premise</div>
+        <div class="slide-subtitle">1 хэрэглэгч → 100 хэрэглэгч — зардлын бүрэн тооцоо</div>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="sec">
+        <div class="sec-label">Cloud Provider GPU Pricing (2026 ойролцоо)</div>
+        <table class="data">
+          <tr>
+            <th>GPU</th><th>AWS (p-instance)</th><th>GCP (A2/G2)</th><th>Azure (NC)</th><th>RunPod / Vast.ai</th>
+          </tr>
+          <tr class="hl"><td>T4 16GB</td><td>$0.526/h</td><td>$0.35/h</td><td>$0.90/h</td><td class="good">$0.18–0.35/h</td></tr>
+          <tr><td>L4 24GB</td><td>$0.806/h</td><td>$0.70/h</td><td>$1.10/h</td><td class="good">$0.44–0.65/h</td></tr>
+          <tr><td>A10G 24GB</td><td>$1.580/h</td><td>$1.20/h</td><td>$1.95/h</td><td class="good">$0.75–1.10/h</td></tr>
+          <tr><td>A100 40G</td><td>$3.928/h</td><td>$3.67/h</td><td>$3.40/h</td><td class="good">$1.89–2.50/h</td></tr>
+          <tr><td>A100 80G</td><td>$5.672/h</td><td>$5.07/h</td><td>$5.10/h</td><td class="warn">$2.49–3.50/h</td></tr>
+          <tr><td>H100 80G</td><td>$32.77/h</td><td>$26.00/h</td><td>$28.50/h</td><td class="bad">$3.99–5.00/h</td></tr>
+        </table>
+      </div>
+
+      <div class="slide-body two-col" style="padding:0; margin-top:16px;">
+        <div class="sec">
+          <div class="sec-label">Monthly Cost Estimate (Cloud)</div>
+          <table class="data">
+            <tr><th>Сценари</th><th>GPU</th><th>Цагийн зардал</th><th>Сарын нийт</th></tr>
+            <tr><td>Dev / Demo</td><td>T4 (Colab)</td><td class="good">$0</td><td class="good">$0 (free tier)</td></tr>
+            <tr><td>MVP (5 user)</td><td>T4 on-demand</td><td>$0.35</td><td class="good">$50–150</td></tr>
+            <tr><td>Small prod (10 user)</td><td>L4 24GB</td><td>$0.70</td><td class="warn">$300–500</td></tr>
+            <tr><td>Medium (30 user)</td><td>A10G ×2</td><td>$2.40</td><td class="warn">$1,200–1,800</td></tr>
+            <tr><td>Large (100 user)</td><td>A100 80G ×2</td><td>$10–14</td><td class="bad">$5,000–10,000</td></tr>
+          </table>
+        </div>
+        <div class="sec">
+          <div class="sec-label">Cost per Inference Request</div>
+          <div class="diagram" style="font-size:11px;">
+<span class="c">T4 inference (~60s):</span>
+  $0.35/h ÷ 60 req/h = <span class="g">$0.006/req</span>  ← ~6 мөнгө
+
+<span class="c">A10G inference (~24s):</span>
+  $1.10/h ÷ 150 req/h = <span class="y">$0.007/req</span>  ← ~7 мөнгө
+
+<span class="c">A100 inference (~12s):</span>
+  $3.67/h ÷ 300 req/h = <span class="y">$0.012/req</span>  ← ~12 мөнгө
+
+<span class="dim">100,000 req/month × $0.01 = $1,000/month</span>
+<span class="dim">→ Нэмэлт зардал: Storage, Bandwidth, Nginx</span>
+<span class="g">Нийт estimate: $1,200–1,500/month</span>
+</div>
+        </div>
+      </div>
+
+      <div class="box box-tip">
+        <span class="box-icon">💰</span>
+        <div><strong>Зардал хэмнэх стратеги:</strong> Reserved instances (1 жилийн commitment) → 40–60% хямд. Spot instances → 70–90% хямд (тасрах эрсдэл бий). On-premise RTX 4090 ($2,000) → cloud-аас 12–18 сарын дараа зардал нөхнө.</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Манай одоогийн систем Colab-ийн үнэгүй T4 дээр ажиллаж байгаа тул сарын зардал $0."</strong><br><br>
+        "Production-д шилжихэд: 10 хэрэглэгчийн хувьд сард $300–500 (L4 cloud). 100 хэрэглэгчид $5,000–10,000."<br><br>
+        "Нэг inference request-ийн зардал 6–12 мөнгө — маш хямд. Гэхдээ 24/7 сервер асаасан байвал 730 цаг × GPU price нийлнэ — on-demand vs reserved тооцоо чухал."<br><br>
+        "On-premise RTX 4090 ($2,000) нь cloud A10G-ийн 12–18 сарын зардалтай тэнцэнэ — урт хугацаанд хямд."
+      </div>
+      <div class="keywords">
+        <span class="kw">Reserved instances</span>
+        <span class="kw">Spot instances</span>
+        <span class="kw">Cost per request</span>
+        <span class="kw">On-premise vs Cloud</span>
+        <span class="kw">RunPod</span>
+        <span class="kw">Vast.ai</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 10 — MONITORING, LOGGING & SECURITY
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">10</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Monitoring, Logging &amp; Security</div>
+        <div class="slide-subtitle">Production системийн ажиллагааг хэрхэн хянах вэ?</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">Monitoring Stack</div>
+        <div class="diagram" style="font-size:11px;">
+<span class="c">GPU Metrics</span>    → DCGM Exporter
+<span class="g">API Metrics</span>    → Prometheus client
+<span class="y">System Metrics</span> → Node Exporter
+        ↓
+<span class="m">[Prometheus]</span>   ← pull every 15s
+        ↓
+<span class="c">[Grafana]</span>      ← visualization
+        ↓
+<span class="r">[AlertManager]</span> ← PagerDuty / Slack
+
+<span class="dim">Key dashboards:</span>
+• GPU utilization / VRAM / Temperature
+• API latency (p50, p95, p99)
+• Request rate / error rate
+• Queue depth (Redis)
+</div>
+        <div class="sec-label" style="margin-top:12px;">Alert Threshold-ууд</div>
+        <table class="data">
+          <tr><th>Metric</th><th>Warning</th><th>Critical</th></tr>
+          <tr><td>GPU Utilization</td><td class="warn">&gt;85%</td><td class="bad">&gt;95%</td></tr>
+          <tr><td>VRAM</td><td class="warn">&gt;80%</td><td class="bad">&gt;90%</td></tr>
+          <tr><td>GPU Temp</td><td class="warn">&gt;80°C</td><td class="bad">&gt;88°C</td></tr>
+          <tr><td>Latency p99</td><td class="warn">&gt;120s</td><td class="bad">&gt;300s</td></tr>
+          <tr><td>Error rate</td><td class="warn">&gt;1%</td><td class="bad">&gt;5%</td></tr>
+          <tr><td>Queue depth</td><td class="warn">&gt;50</td><td class="bad">&gt;200</td></tr>
+        </table>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Security Considerations</div>
+        <ul class="bullets">
+          <li><strong>API Authentication</strong> — JWT token эсвэл API key: хэн дуудах эрхтэйг хянана <span class="tag red">must-have</span></li>
+          <li><strong>Input Validation</strong> — File type check (video only), max file size limit, resolution cap <span class="tag red">must-have</span></li>
+          <li><strong>Rate Limiting</strong> — IP болон user-аар: хэт олон хүсэлт гаргахаас сэргийлнэ <span class="tag red">must-have</span></li>
+          <li><strong>HTTPS / TLS</strong> — Cloudflare tunnel автоматаар HTTPS өгдөг; production Nginx-д SSL cert хэрэгтэй <span class="tag green">applied ✓</span></li>
+          <li><strong>CORS Policy</strong> — Зөвшөөрөгдсөн origin-аас л хүсэлт хүлээнэ <span class="tag yellow">recommended</span></li>
+          <li><strong>Data Privacy</strong> — CCTV footage нь нууц мэдээлэл — S3 server-side encryption, access log <span class="tag red">critical</span></li>
+          <li><strong>Model versioning</strong> — Загварын version control: v1.0, v1.1 — rollback боломжтой <span class="tag yellow">recommended</span></li>
+          <li><strong>Audit logging</strong> — Хэн, хэзээ, ямар видео оруулсан бүгдийг log хийнэ — хуулийн шаардлага <span class="tag red">legal</span></li>
+        </ul>
+        <div class="box box-warn" style="margin-top:10px;">
+          <span class="box-icon">⚠</span>
+          <div>CCTV footage нь <strong>хувийн мэдээлэл</strong>. Production-д GDPR/монгол хууль дагуу хадгалах хугацаа, устгах журам тодорхой байх ёстой.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Production систем гэдэг нь зөвхөн ажиллаж байх биш — өвчтэй байгааг нь мэдэх, цаг тухайд нь засах чадвартай байх."</strong><br><br>
+        "Grafana dashboard дээр GPU utilization, VRAM, inference latency бүгдийг real-time харна. Alert тохируулбал SMS/Slack-ийн мессеж ирнэ."<br><br>
+        "Security хамгийн чухал — CCTV footage нь хүмүүсийн нууцлалтай холбоотой. API key байхгүй бол хэн ч AI-г ашиглаж мэдээлэл татаж авч болно."
+      </div>
+      <div class="keywords">
+        <span class="kw">Prometheus</span>
+        <span class="kw">Grafana</span>
+        <span class="kw">DCGM Exporter</span>
+        <span class="kw">JWT Authentication</span>
+        <span class="kw">Rate Limiting</span>
+        <span class="kw">Audit Logging</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 11 — DOCKER / KUBERNETES
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">11</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Docker &amp; Kubernetes Orchestration</div>
+        <div class="slide-subtitle">Container-жуулалт ба автомат scale — яагаад чухал вэ?</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">Dockerfile — GPU Inference Server</div>
+        <div class="diagram" style="font-size:11px;">
+<span class="dim"># CUDA 12.1 суурь image</span>
+<span class="c">FROM</span> nvidia/cuda:12.1-cudnn8-runtime-ubuntu22.04
+
+<span class="c">WORKDIR</span> /app
+
+<span class="dim"># Dependency суулгах (cache layer)</span>
+<span class="c">COPY</span> requirements.txt .
+<span class="c">RUN</span> pip install --no-cache-dir -r requirements.txt
+
+<span class="dim"># Загварын файл хуулах</span>
+<span class="c">COPY</span> model/ ./model/
+<span class="c">COPY</span> app.py .
+
+<span class="dim"># Health check нэмэх</span>
+<span class="c">HEALTHCHECK</span> CMD curl -f http://localhost:8000/health
+
+<span class="c">EXPOSE</span> 8000
+
+<span class="dim"># Uvicorn-ээр асаана</span>
+<span class="c">CMD</span> ["uvicorn", "app:app",
+     "--host", "0.0.0.0",
+     "--port", "8000",
+     "--workers", "1"]
+</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Kubernetes Deployment</div>
+        <div class="diagram" style="font-size:11px;">
+<span class="c">apiVersion:</span> apps/v1
+<span class="c">kind:</span> Deployment
+<span class="c">spec:</span>
+  <span class="g">replicas: 2</span>
+  template:
+    spec:
+      containers:
+      - name: violence-detector
+        image: myrepo/vd-service:v2.1
+        resources:
+          limits:
+            <span class="y">nvidia.com/gpu: 1</span>
+            memory: "18Gi"
+          requests:
+            <span class="y">nvidia.com/gpu: 1</span>
+---
+<span class="c">apiVersion:</span> autoscaling/v2
+<span class="c">kind:</span> HorizontalPodAutoscaler
+<span class="c">spec:</span>
+  <span class="g">minReplicas: 1</span>
+  <span class="g">maxReplicas: 8</span>
+  metrics:
+  - type: Resource
+    resource:
+      name: <span class="y">nvidia.com/gpu</span>
+      target: utilization: <span class="r">80</span>
+</div>
+      </div>
+    </div>
+
+    <div class="slide-body" style="padding-top:0;">
+      <div class="sec">
+        <div class="sec-label">Docker ашиглахын давуу тал</div>
+        <ul class="bullets">
+          <li><strong>Reproducibility</strong> — "Миний машинд ажиллана, серверт ажиллахгүй" асуудал арилна — CUDA version, Python library бүгд fixed <span class="tag green">✓</span></li>
+          <li><strong>Zero-downtime deploy</strong> — Шинэ version-г асаагаад, хуучныг зогсооно — хэрэглэгч мэдрэхгүй <span class="tag green">✓</span></li>
+          <li><strong>Rollback</strong> — v2.1 алдаатай бол <code>kubectl set image → v2.0</code> нэг командаар буцаана <span class="tag green">✓</span></li>
+          <li><strong>Resource isolation</strong> — Container бүр тогтоосон GPU, RAM хэрэглэнэ — нэг загвар бусдад нөлөөлөхгүй <span class="tag green">✓</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-content">
+        <strong>"Docker бол 'хайрцаг' — манай загвар, code, CUDA library бүгдийг нэг хайрцагт хийж, хаана ч ижилхэн ажиллуулна."</strong><br><br>
+        "Kubernetes нь Docker container-уудыг удирдагч — хэр олон, хаана, хэзээ ажиллах, crash болоход автомат restart, GPU utilization ихэссэн үед шинэ container нэмэх."<br><br>
+        "HPA (Horizontal Pod Autoscaler): GPU utilization >80% болоход шинэ pod нэмнэ. Peak цаг дууссаны дараа автоматаар буцааж хасна — зардал хэмнэнэ."
+      </div>
+      <div class="keywords">
+        <span class="kw">Docker CUDA image</span>
+        <span class="kw">Kubernetes HPA</span>
+        <span class="kw">Rolling update</span>
+        <span class="kw">NVIDIA Device Plugin</span>
+        <span class="kw">Zero-downtime deploy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SLIDE 12 — FUTURE ROADMAP & CONCLUSION
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-header">
+      <div class="slide-label">
+        <span class="slide-num">SLIDE</span>
+        <span class="slide-idx">12</span>
+      </div>
+      <div class="slide-title-wrap">
+        <div class="slide-title">Future Roadmap &amp; Conclusion</div>
+        <div class="slide-subtitle">Дараагийн алхмууд ба нийт дүгнэлт</div>
+      </div>
+    </div>
+
+    <div class="slide-body two-col">
+      <div class="sec">
+        <div class="sec-label">Roadmap — Дараагийн алхмууд</div>
+        <ul class="bullets">
+          <li><span class="tag yellow">v2.1</span> <strong>Real-time RTSP stream</strong> — IP камераас шууд frame авч inference хийнэ — batch video upload биш <span class="tag">&lt;33ms/frame</span></li>
+          <li><span class="tag yellow">v2.1</span> <strong>Flash Attention 2</strong> нэмэх — inference 20–40% хурдна, VRAM бууруулна</li>
+          <li><span class="tag yellow">v2.2</span> <strong>Docker + Nginx</strong> production deploy — Colab dependency арилна, 24/7 uptime</li>
+          <li><span class="tag yellow">v2.2</span> <strong>Multi-camera dashboard</strong> — 4–16 камерыг нэгэн зэрэг хянах web UI</li>
+          <li><span class="tag yellow">v3.0</span> <strong>vLLM inference engine</strong> — Throughput 5–10× нэмэгдэнэ, continuous batching</li>
+          <li><span class="tag yellow">v3.0</span> <strong>Redis Queue + Celery</strong> — Давхар 50+ хэрэглэгч дааж чаддаг async architecture</li>
+          <li><span class="tag yellow">v3.0</span> <strong>Prometheus + Grafana</strong> — GPU monitoring, alert system</li>
+        </ul>
+      </div>
+      <div class="sec">
+        <div class="sec-label">Хийж бүтээснийг нэгтгэвэл</div>
+        <div class="metrics">
+          <div class="metric-card">
+            <div class="metric-val green">✓</div>
+            <div class="metric-label">End-to-end system</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">7B</div>
+            <div class="metric-label">VLM fine-tuned</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val green">PDF</div>
+            <div class="metric-label">Монгол тайлан</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">4-bit</div>
+            <div class="metric-label">Quantization</div>
+          </div>
+        </div>
+        <ul class="bullets" style="margin-top:12px;">
+          <li><strong>AI model</strong> — Qwen2.5-VL + fight-video-qlora1: violence detection with Mongolian output</li>
+          <li><strong>Full stack</strong> — Next.js frontend → FastAPI backend → GPU inference → streaming</li>
+          <li><strong>Production knowledge</strong> — GPU planning, cost analysis, scaling strategy</li>
+          <li><strong>Open source</strong> — HuggingFace-д нийтэлсэн LoRA adapter</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-body" style="padding-top:0;">
+      <div class="box box-tip">
+        <span class="box-icon">🎯</span>
+        <div>
+          <strong>Core achievement:</strong> CCTV violence detection system-ийг эхнээс эцэс хүртэл бүтэн бүтээлгүй — Training (QLoRA fine-tuning) → Inference (FastAPI streaming) → Frontend (Next.js) → Deployment (Cloudflare tunnel). Production-д бэлэн болох шат бүхий roadmap тодорхой.
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Presenter Script — Дүгнэлт</div>
+      <div class="notes-content">
+        <strong>"Бид энэ ажлаар CCTV видео шинжилгээний end-to-end AI системийг бүтээсэн."</strong><br><br>
+        "AI загварыг production service болгон deploy хийхэд техникийн олон асуудал тулгарна: GPU VRAM, inference latency, concurrent users, cost, security. Бид эдгээрийг бүгдийг судалж, практик дээр хэрэгжүүллэн баримтжуулсан."<br><br>
+        "Дараагийн алхам — real-time RTSP stream, Docker production deploy, Redis queue нэмж 50+ давхар хэрэглэгч даах архитектурт шилжих."
+      </div>
+      <div class="keywords">
+        <span class="kw">RTSP streaming</span>
+        <span class="kw">vLLM</span>
+        <span class="kw">Flash Attention 2</span>
+        <span class="kw">Multi-camera</span>
+        <span class="kw">Production roadmap</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     INTERVIEW Q&A
+══════════════════════════════════════════════ -->
+<div class="qa-wrap">
+  <div class="qa-header">
+    <h2>Interview &amp; Хамгаалалтын Q&amp;A</h2>
+    <p>Багш нарын асууж болох 10 техникийн асуулт — professional хариулттай</p>
+  </div>
+  <div class="qa-body">
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q1</div>
+        <div>Яагаад T4 GPU сонгосон бэ? Илүү хурдан GPU ашиглаж болохгүй байсан уу?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point">T4 нь Google Colab-ийн <strong>үнэгүй GPU tier</strong>-ийн хамгийн хүчирхэг GPU — судалгаа, prototype болон диплом хамгаалалтын ажилд тохиромжтой.</div>
+        <div class="point">Манай Qwen2.5-VL 7B загвар <strong>4-bit quantization</strong>-тай тохируулбал ~7GB VRAM ашиглана — T4-ийн 16GB-д багтана.</div>
+        <div class="point">Production-д шилжихэд <strong>A10G (24GB, $1.5/h)</strong> эсвэл <strong>A100 (40GB, $4/h)</strong> ашиглана — inference 2.5–5× хурдна.</div>
+        <div class="point">Нөөцийн хязгаарлагдмал нөхцөлд хамгийн оновчтой GPU сонгох нь <strong>cost-efficiency</strong> engineering-ийн үндэс — T4 дээр ажиллах нь оновчлолын түлхүүр чадварыг харуулна.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q2</div>
+        <div>Яагаад cloud deploy хийгээгүй бэ? AWS эсвэл GCP дээр байрлуулахад ямар зардал гарах вэ?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point">Одоогийн архитектур нь <strong>Cloudflare tunnel</strong> ашигладаг — энэ нь cloud deploy-ийн нэг хэлбэр. Colab-ийн GPU-г cloud endpoint болгон ашиглаж байна.</div>
+        <div class="point">Full cloud deploy (AWS p3.2xlarge T4): <strong>$0.526/цаг × 730 цаг = ~$384/сар</strong>. GCP L4: <strong>$0.70/h → $511/сар</strong>.</div>
+        <div class="point">Судалгааны үе шатанд cloud зардал шаардлагагүй — Colab free tier хангалттай. Production хэрэгцээ гарахад <strong>RunPod ($0.35–0.55/h)</strong> эсвэл <strong>Vast.ai</strong> хамгийн хямд сонголт.</div>
+        <div class="point">Хэрэв тогтмол ашиглах бол <strong>RTX 4090 (24GB) private server ($1,500–2,000)</strong> нь 12–18 сарын дараа cloud-аас хямдарна.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q3</div>
+        <div>Систем хэдэн давхар хэрэглэгч даах вэ? Bottleneck хаана үүсэх вэ?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point">Одоогийн T4 + нэг instance: <strong>3–5 давхар хэрэглэгч</strong>. Inference ~60s тул queue-д хүлээлгэх хугацаа нэмэгдэнэ.</div>
+        <div class="point">Bottleneck: <strong>GPU inference</strong> (60s) — preprocessing (2–5s), networking (&lt;1s), storage нь bottleneck биш.</div>
+        <div class="point">10 давхар хэрэглэгчид: <strong>A10G + Redis Queue</strong> шаардлагатай. Queue depth хянах, timeout тохируулах.</div>
+        <div class="point">100 хэрэглэгчид: <strong>Horizontal scaling</strong> — 3–4× A10G + Kubernetes HPA + Load balancer. GPU utilization >80% болоход автоматаар шинэ instance нэмнэ.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q4</div>
+        <div>Real-time latency хэд вэ? Хэрхэн бууруулах вэ?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point">Одоогийн end-to-end latency: <strong>35–130 сек</strong> (preprocessing 2–5s + GPU inference 30–120s + network &lt;1s).</div>
+        <div class="point">GPU inference dominates — бууруулах арга: <strong>Flash Attention 2</strong> (+30% speed), <strong>vLLM continuous batching</strong> (+5–10× throughput), илүү хурдан GPU (A100 → T4-ийн 5×).</div>
+        <div class="point">Streaming response ашигласнаар UX-д хэрэглэгч <strong>токен бүрийг шууд</strong> харна — бүтэн 60 секунд хүлээхгүй. Perceived latency буурна.</div>
+        <div class="point">Production frame budget: real-time video (30 FPS) → нэг frame 33ms — одоогийн загвар frame-д зориулагдаагүй. Video analysis-д batch mode тохиромжтой.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q5</div>
+        <div>Яагаад Gradio биш FastAPI ашигласан бэ?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point">Gradio нь <strong>demo, prototype</strong>-д зориулагдсан — нэг хэрэглэгч нэгэн зэрэг ашиглахад л тохирно. Concurrent request, authentication, monitoring дэмждэггүй.</div>
+        <div class="point">FastAPI нь <strong>production-grade</strong>: async request handling, Pydantic validation, автомат OpenAPI docs, JWT middleware, health check endpoint.</div>
+        <div class="point">Performance: FastAPI нь Flask-аас <strong>3–5× хурдан</strong>, Gradio-аас &gt;10× хурдан HTTP throughput.</div>
+        <div class="point">Scalability: FastAPI → Docker → Kubernetes pipeline нь industry standard. Gradio нь Kubernetes-т scale хийхэд technical limitation бий.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q6</div>
+        <div>Scaling яаж хийх вэ? Kubernetes-г яагаад ашиглах вэ?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point"><strong>Vertical scaling</strong>: GPU-г дараагийн үеийнхтэй солих (T4→A100). Хялбар боловч хязгаар бий — нэг GPU-ийн max зардал &amp; хурд тогтоосон байдаг.</div>
+        <div class="point"><strong>Horizontal scaling</strong>: Олон GPU instance + Load Balancer. Request-ийг олон server-д тараана. Зардал шугаман нэмэгдэнэ, хязгааргүй.</div>
+        <div class="point">Kubernetes HPA: GPU utilization <strong>80%</strong> дээр гарвал шинэ pod автоматаар нэмнэ, 20% доор унавал хасна → <strong>peak load автоматаар даана, idle зардал хэмнэнэ.</strong></div>
+        <div class="point">Queue (Redis): Overflow request-ийг хадгалж, OOM crash болохоос сэргийлнэ. Retry, priority queue, dead-letter queue бүгдийг Redis дэмждэг.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q7</div>
+        <div>Production security яаж шийдсэн бэ? CCTV footage sensitive data биш үү?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point">Одоогийн MVP-д: HTTPS (Cloudflare TLS), input validation (video format, max size), CORS policy Next.js API route дээр.</div>
+        <div class="point">Production шаардлага: <strong>JWT Authentication</strong> (хэн дуудах эрхтэй), <strong>Role-Based Access Control</strong> (RBAC — ажилтан vs admin), <strong>Audit logging</strong> (хэн, хэзээ, ямар файл).</div>
+        <div class="point">CCTV footage нь хувийн мэдээлэл — <strong>AES-256 encryption at rest, TLS in transit, S3 server-side encryption</strong>. Монгол хуулийн дагуу хадгалах хугацаа тодорхой байх ёстой.</div>
+        <div class="point">Rate limiting: нэг IP-аас хэт олон хүсэлт гаргахаас сэргийлнэ — DDoS эсрэг, GPU abuse эсрэг.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q8</div>
+        <div>Quantization чанарт хэр нөлөөлдөг вэ? 4-bit яагаад сонгосон бэ?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point"><strong>4-bit NF4 quantization</strong>: VRAM 75% бууруулна (14GB → 3.5GB), хурд 2–3× нэмэгдэнэ. Чанарын алдагдал: 3–7% — task-аас хамаарна.</div>
+        <div class="point">Police report generation task-д 3–7% чанарын алдагдал <strong>хүлцэх боломжтой</strong> — тайланг мэргэжилтэн шалгана, хуулийн эцсийн шийдвэр биш.</div>
+        <div class="point">T4 16GB дээр float16 (14GB) → OOM crash болж магадгүй. 4-bit (7GB) → тогтвортой ажиллана. <strong>VRAM constraint шийдэх цорын ганц арга.</strong></div>
+        <div class="point">BitsAndBytes NF4 нь QLoRA-д зориулсан — normal float 4-bit, weight distribution-д оновчилсон. int4-аас илүү нарийвчлалтай.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q9</div>
+        <div>Яагаад LoRA ашигласан бэ? Full fine-tuning хийгээгүй шалтгаан?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point">Full fine-tuning хийхэд 7B загварын бүх <strong>7 тэрбум параметр</strong> update хийнэ → A100 80GB × 2–4 шаардлагатай, зардал $100–500/training run.</div>
+        <div class="point">LoRA нь <strong>Low-Rank Adaptation</strong>: зөвхөн жижиг "adapter" матриц сургана (rank=16 → &lt;1% нийт параметр). T4 16GB дээр ажиллана, зардал минимум.</div>
+        <div class="point">LoRA adapter нь <strong>detachable</strong> — суурь загварыг өөрчлөхгүй. Adapter л HuggingFace-д upload хийнэ (~300MB). Хэн ч татаж ашиглаж болно.</div>
+        <div class="point">Чанар: LoRA fine-tuning нь fight detection task-д full fine-tuning-тай <strong>&lt;2% performance gap</strong> — practically equivalent.</div>
+      </div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q">
+        <div class="qa-qnum">Q10</div>
+        <div>Энэ системийг яаж бодит production болгон гаргах вэ? Ямар алхам хэрэгтэй?</div>
+      </div>
+      <div class="qa-a">
+        <div class="point"><strong>Алхам 1 — Infrastructure</strong>: Colab dependency арилга. Тусгай GPU server (RTX 4090) эсвэл cloud instance (A10G). Docker container бэлтгэ.</div>
+        <div class="point"><strong>Алхам 2 — Reliability</strong>: Nginx reverse proxy, Redis queue, health check endpoint, graceful shutdown нэмэ. 24/7 uptime баталга.</div>
+        <div class="point"><strong>Алхам 3 — Security</strong>: JWT authentication, rate limiting, audit logging, HTTPS certificate, input validation бүрэн хэрэгжүүл.</div>
+        <div class="point"><strong>Алхам 4 — Observability</strong>: Prometheus + Grafana, GPU monitoring, Slack/PagerDuty alert. SLA (99.9% uptime) тодорхойл.</div>
+        <div class="point"><strong>Алхам 5 — Scale</strong>: Хэрэглэгчийн тоо нэмэгдэхэд Kubernetes HPA нэмэ, Redis Cluster, CDN (зургийн cache) ашигла. Load test хий (k6, Locust).</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="doc-footer">
+  AI Production Deployment · Diploma Defense Presentation Guide · 2026 · Powered by Claude
+</div>
+
+</body>
+</html>

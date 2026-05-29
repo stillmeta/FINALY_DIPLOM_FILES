@@ -1,0 +1,5 @@
+cd ~/Downloads/web
+npm run dev
+
+
+http://localhost:3001

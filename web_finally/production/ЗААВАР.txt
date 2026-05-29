@@ -1,0 +1,114 @@
+================================================================
+  PRODUCTION DEPLOY ЗААВАР
+  Вэб: Vercel   |   AI Сервер: RunPod
+================================================================
+
+
+----------------------------------------------------------------
+ ХАВТАСНЫ БҮТЭЦ
+----------------------------------------------------------------
+
+production/
+├── server/
+│   ├── server.py          ← AI сервер (Colab кодтой ижил)
+│   ├── Dockerfile         ← Docker тохиргоо
+│   └── requirements.txt   ← Python хамаарлууд
+├── web/
+│   └── .env.production    ← URL тохиргоо
+└── ЗААВАР.txt             ← Энэ файл
+
+
+================================================================
+ 1-Р АЛХАМ — RunPod дээр AI сервер асаах
+================================================================
+
+1. runpod.io дээр бүртгэл үүсгэ (GitHub-р нэвтэрч болно)
+
+2. "Deploy" → "GPU Pod" дар
+
+3. Тохиргоо:
+     GPU:        RTX 4090  эсвэл  A40
+     Template:   RunPod PyTorch 2.1
+     Disk:       50 GB (загвар ~17GB)
+
+4. Pod асаасны дараа "Connect" → "Start Web Terminal" дар
+
+5. Terminal дээр дараах командыг ажиллуул:
+
+   pip install transformers accelerate peft bitsandbytes \
+               qwen-vl-utils fastapi uvicorn pillow
+
+6. server.py файлыг хуулж тавь:
+   (Эсвэл: git clone хийж татаж авч болно)
+
+7. Сервер ажиллуул:
+   python server.py
+
+8. RunPod-ийн "Connect" → "HTTP Service" → Port 8000
+   → Гарч ирэх URL-г хуулж ав
+   Жишээ: https://abc123-8000.proxy.runpod.net
+
+9. web/.env.production файлд тавь:
+   ANALYZE_API_URL=https://abc123-8000.proxy.runpod.net
+
+
+================================================================
+ 2-Р АЛХАМ — Vercel дээр вэб гаргах
+================================================================
+
+1. vercel.com дээр бүртгэл үүсгэ (GitHub-р нэвтэрч болно)
+
+2. GitHub дээр repository үүсгэ:
+   - github.com → "New repository" → "fight-detection-web"
+
+3. Вэб кодыг GitHub-т upload хий:
+   cd /Downloads/web
+   git init
+   git add .
+   git commit -m "first commit"
+   git remote add origin https://github.com/chiinii/fight-detection-web.git
+   git push -u origin main
+
+4. vercel.com → "New Project" → GitHub repository сонго
+
+5. Environment Variables нэмэх:
+   ANALYZE_API_URL  = (RunPod-аас авсан URL)
+   NEXT_PUBLIC_HF_TOKEN = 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
+
+6. "Deploy" дар
+
+7. 2-3 минутын дараа:
+   https://fight-detection-web.vercel.app
+   гэсэн хаягаар орж болно!
+
+
+================================================================
+ ӨРТӨГ
+================================================================
+
+RunPod RTX 4090:   $0.44/цаг
+                   Зөвхөн ашиглаж байх үед мөнгө зарцуулна
+                   Идэвхгүй үед "Stop" дарж хэмнэнэ
+
+Vercel:            ҮНЭГҮЙ (hobby plan)
+
+Нийт:              Тест хийхэд $1-5 хангалттай
+
+
+================================================================
+ АЛДАА ЗАСАХ
+================================================================
+
+"Connection refused" алдаа:
+  → RunPod дээр server.py ажиллаж байгааг шалга
+  → Port 8000 нээлттэй байгааг шалга
+
+"CUDA out of memory":
+  → Pod-г restart хий
+  → 24GB VRAM-тай GPU сонго
+
+Vercel build алдаа:
+  → Environment variables зөв оруулсан эсэхийг шалга
+  → vercel logs командаар алдааг хар
+
+================================================================

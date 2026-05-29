@@ -1,0 +1,124 @@
+\babel@toc {mongolian}{}\relax 
+\contentsline {chapter}{Зохиогчийн эрх хамгаалал}{i}{section*.2}%
+\contentsline {chapter}{Хураангуй}{ii}{section*.2}%
+\contentsline {chapter}{Талархал}{iii}{section*.3}%
+\contentsline {chapter}{Товчилсон үгс}{iv}{table.0.1}%
+\contentsline {chapter}{\numberline {1}Оршил}{1}{chapter.8}%
+\contentsline {section}{\numberline {1.1}Судалгааны үндэслэл}{1}{section.9}%
+\contentsline {section}{\numberline {1.2}Асуудлын тодорхойлолт}{1}{section.10}%
+\contentsline {section}{\numberline {1.3}Судалгааны зорилго}{2}{section.11}%
+\contentsline {section}{\numberline {1.4}Судалгааны зорилт}{2}{section.12}%
+\contentsline {section}{\numberline {1.5}Судалгааны таамаглал}{2}{section.13}%
+\contentsline {section}{\numberline {1.6}Хамрах хүрээ ба хязгаарлалт}{3}{section.14}%
+\contentsline {section}{\numberline {1.7}Судалгааны ач холбогдол}{4}{section.15}%
+\contentsline {section}{\numberline {1.8}Дипломын ажлын бүтэц}{5}{section.16}%
+\contentsline {chapter}{\numberline {2}Судалгааны хэсэг}{6}{chapter.17}%
+\contentsline {section}{\numberline {2.1}Хяналтын камерын видео шинжилгээ}{6}{section.18}%
+\contentsline {section}{\numberline {2.2}Олон төрлийн өгөгдөл боловсруулах том хэлний загваруудын харьцуулалт}{6}{section.19}%
+\contentsline {section}{\numberline {2.3}Qwen загваруудын хөгжлийн түүх}{7}{section.20}%
+\contentsline {section}{\numberline {2.4}Мэдлэг дамжуулалт арга}{7}{section.22}%
+\contentsline {section}{\numberline {2.5}Холбогдох судалгааны ажлууд}{8}{section.23}%
+\contentsline {section}{\numberline {2.6}Архитектур ба арга зүйн харьцуулсан хүснэгт}{10}{section.29}%
+\contentsline {section}{\numberline {2.7}Судалгааны тулгамдсан асуудал}{10}{section.31}%
+\contentsline {section}{\numberline {2.8}Transformer-д суурилсан видео шинжилгээний аргууд}{11}{section.32}%
+\contentsline {section}{\numberline {2.9}LoRA болон PEFT аргуудын харьцуулалт}{12}{section.33}%
+\contentsline {chapter}{\numberline {3}Арга зүй ба дэвшүүлсэн санаа}{13}{chapter.34}%
+\contentsline {section}{\numberline {3.1}Системийн архитектур}{13}{section.35}%
+\contentsline {subsection}{\numberline {3.1.1}Зурагт үзүүлсэн архитектурын тайлбар}{13}{subsection.37}%
+\contentsline {subsection}{\numberline {3.1.2}Багш загварын архитектур}{13}{subsection.38}%
+\contentsline {subsection}{\numberline {3.1.3}Сурагч загварын архитектур}{14}{subsection.39}%
+\contentsline {subsection}{\numberline {3.1.4}Дүгнэлт гаргалтын урсгал (process\_v5\_ui.py)}{14}{subsection.41}%
+\contentsline {subsection}{\numberline {3.1.5}Фрейм сонгох стратеги}{14}{subsection.42}%
+\contentsline {section}{\numberline {3.2}Загварын сонголтын үндэслэл}{15}{section.43}%
+\contentsline {subsection}{\numberline {3.2.1}сурагч загварын сонголт}{15}{subsection.44}%
+\contentsline {subsection}{\numberline {3.2.2}Багш загварын сонголт}{15}{subsection.51}%
+\contentsline {section}{\numberline {3.3}Зааврын инженерчлэл ба гаралтын форматлалт}{16}{section.52}%
+\contentsline {subsection}{\numberline {3.3.1}Багш загварын зааврын зохион байгуулалт}{16}{subsection.53}%
+\contentsline {subsection}{\numberline {3.3.2}Сурагч загварын системийн заавар}{16}{subsection.58}%
+\contentsline {subsection}{\numberline {3.3.3}Гаралтын бүтцийн стандарт}{16}{subsection.59}%
+\contentsline {chapter}{\numberline {4}Өгөгдөл боловсруулалт}{18}{chapter.68}%
+\contentsline {section}{\numberline {4.1}Өгөгдлийн эх сурвалж ба зөвшөөрөл}{18}{section.69}%
+\contentsline {subsection}{\numberline {4.1.1}Нийтийн бенчмарк өгөгдлийн багцууд}{18}{subsection.70}%
+\contentsline {subsection}{\numberline {4.1.2}Өөрийн цуглуулсан өгөгдөл}{18}{subsection.74}%
+\contentsline {subsection}{\numberline {4.1.3}Ёс зүй ба зөвшөөрөл}{19}{subsection.75}%
+\contentsline {section}{\numberline {4.2}Өгөгдлийн урьдчилан боловсруулалт}{19}{section.76}%
+\contentsline {subsection}{\numberline {4.2.1}Видео өгөгдлийн боловсруулалт}{19}{subsection.77}%
+\contentsline {subsection}{\numberline {4.2.2}тайлбар тайлангийн үүсгэлт ба боловсруулалт}{19}{subsection.80}%
+\contentsline {section}{\numberline {4.3}Өгөгдлийн багц үүсгэлт}{20}{section.83}%
+\contentsline {section}{\numberline {4.4}Train/validation/test хуваалт}{20}{section.89}%
+\contentsline {section}{\numberline {4.5}Өгөгдлийн чанарын үзүүлэлтийн хүснэгт}{21}{section.91}%
+\contentsline {section}{\numberline {4.6}Өгөгдлийн нэмэгдүүлэлт}{21}{section.93}%
+\contentsline {section}{\numberline {4.7}Өгөгдлийн багц ба статистик шинжилгээ}{21}{section.94}%
+\contentsline {subsection}{\numberline {4.7.1}RWF-2000 өгөгдлийн багцын дэлгэрэнгүй шинжилгээ}{21}{subsection.95}%
+\contentsline {subsection}{\numberline {4.7.2}Real Life Violence Situations өгөгдлийн багцын дэлгэрэнгүй шинжилгээ}{22}{subsection.97}%
+\contentsline {subsection}{\numberline {4.7.3}Violence өгөгдлийн багцын дэлгэрэнгүй шинжилгээ}{22}{subsection.99}%
+\contentsline {section}{\numberline {4.8}Q\&A загварын дизайн ба зорилго}{23}{section.101}%
+\contentsline {subsection}{\numberline {4.8.1}4 Q\&A промпт сонгосны үндэслэл}{23}{subsection.102}%
+\contentsline {subsection}{\numberline {4.8.2}Q\&A загварын жишээ}{23}{subsection.106}%
+\contentsline {section}{\numberline {4.9}Өгөгдлийн хуваарилалтын дэлгэрэнгүй шинжилгээ}{24}{section.107}%
+\contentsline {subsection}{\numberline {4.9.1}Хуваарилалтын зарчим}{24}{subsection.108}%
+\contentsline {subsection}{\numberline {4.9.2}Хуваарилалтын дэлгэрэнгүй хүснэгт}{24}{subsection.109}%
+\contentsline {subsection}{\numberline {4.9.3}Нарийвчилсан тохируулга өгөгдлийн багцын хуваарилалт}{24}{subsection.111}%
+\contentsline {section}{\numberline {4.10}Өгөгдлийн урьдчилсан боловсруулалтын дэлгэрэнгүй алгоритм}{25}{section.113}%
+\contentsline {subsection}{\numberline {4.10.1}Фрейм задлах алгоритм}{25}{subsection.114}%
+\contentsline {chapter}{\numberline {5}Загварын сургалт ба хяналт}{26}{chapter.116}%
+\contentsline {section}{\numberline {5.1}Сургалтын орчны бэлтгэл}{26}{section.117}%
+\contentsline {subsection}{\numberline {5.1.1}Техник хангамж ба программ хангамж}{26}{subsection.118}%
+\contentsline {subsection}{\numberline {5.1.2}Орчин тохируулга ба хамаарлуудын суурилуулалт}{26}{subsection.120}%
+\contentsline {section}{\numberline {5.2}Багш загварын дүгнэлт гаргалтын явц}{27}{section.121}%
+\contentsline {subsection}{\numberline {5.2.1}Qwen3-VL-30B-A3B ачааллах ба тохируулах}{27}{subsection.122}%
+\contentsline {subsection}{\numberline {5.2.2}Дүгнэлт гаргалтын script (process\_v5\_ui.py)}{27}{subsection.124}%
+\contentsline {section}{\numberline {5.3}WandB тасралтгүй хяналт ба хяналтын систем}{27}{section.125}%
+\contentsline {subsection}{\numberline {5.3.1}WandB төслийн тохиргоо}{27}{subsection.126}%
+\contentsline {subsection}{\numberline {5.3.2}Rich terminal хяналтын самбар}{28}{subsection.127}%
+\contentsline {section}{\numberline {5.4}Хадгалалтын цэг стратеги ба сургалт дахин эхлүүлэлт}{28}{section.128}%
+\contentsline {subsection}{\numberline {5.4.1}Хадгалалтын цэг хадгалах стратеги}{28}{subsection.129}%
+\contentsline {subsection}{\numberline {5.4.2}Сургалт тасалдсан тохиолдолд дахин эхлүүлэх}{28}{subsection.130}%
+\contentsline {section}{\numberline {5.5}Загварын нэгтгэл ба байршуулалт}{29}{section.134}%
+\contentsline {subsection}{\numberline {5.5.1}LoRA adapter нэгтгэх}{29}{subsection.135}%
+\contentsline {subsection}{\numberline {5.5.2}Загварын байршуулалт ба ашиглалт}{29}{subsection.137}%
+\contentsline {section}{\numberline {5.6}Сургалтын явцад гарсан техникийн асуудал ба шийдэл}{29}{section.138}%
+\contentsline {chapter}{\numberline {6}Туршилт судалгаа ба үр дүн}{30}{chapter.140}%
+\contentsline {section}{\numberline {6.1}Туршилтын орчин}{30}{section.141}%
+\contentsline {section}{\numberline {6.2}Туршилтын өгөгдлийн хуваалт}{30}{section.143}%
+\contentsline {section}{\numberline {6.3}Үнэлгээний хэмжүүр}{30}{section.145}%
+\contentsline {section}{\numberline {6.4}Суурь загвар тогтоолт}{30}{section.146}%
+\contentsline {section}{\numberline {6.5}Загваруудын харьцуулалт}{31}{section.148}%
+\contentsline {subsection}{\numberline {6.5.1}Загваруудын гаралтын харьцуулалт}{31}{subsection.150}%
+\contentsline {section}{\numberline {6.6}Qwen2.5-7B нарийвчилсан тохируулга үр дүн}{32}{section.152}%
+\contentsline {section}{\numberline {6.7}Хоёртын ангиллын баталгаажуулалтын үр дүн}{33}{section.154}%
+\contentsline {section}{\numberline {6.8}Алдааны шинжилгээ}{34}{section.157}%
+\contentsline {subsection}{\numberline {6.8.1}Алдааны дүн шинжилгээ: учир шалтгаан}{34}{subsection.158}%
+\contentsline {section}{\numberline {6.9}Ёс зүй ба хязгаарлалтууд}{34}{section.159}%
+\contentsline {subsection}{\numberline {6.9.1}Нууцлал ба хувийн мэдээлэл}{34}{subsection.160}%
+\contentsline {subsection}{\numberline {6.9.2}Хазайлт ба шударга байдлын шинжилгээ}{35}{subsection.161}%
+\contentsline {subsection}{\numberline {6.9.3}Системийн хязгаарлалт}{35}{subsection.162}%
+\contentsline {subsection}{\numberline {6.9.4}AI хэрэгслийн ил тод байдал}{35}{subsection.163}%
+\contentsline {section}{\numberline {6.10}Шаардлагуудын биелэлтийн нэгтгэл}{35}{section.164}%
+\contentsline {section}{\numberline {6.11}Тооцооллын зардлын шинжилгээ}{36}{section.166}%
+\contentsline {subsection}{\numberline {6.11.1}GPU нөөцийн харьцуулалт}{36}{subsection.167}%
+\contentsline {subsection}{\numberline {6.11.2}Тооцооллын зардлын задаргаа}{36}{subsection.169}%
+\contentsline {section}{\numberline {6.12}Загварын чанарын гүнзгийрүүлсэн шинжилгээ}{36}{section.170}%
+\contentsline {subsection}{\numberline {6.12.1}Суурь загвар болон нарийвчилсан тохируулсан загварын гаралтын харьцуулалт}{36}{subsection.171}%
+\contentsline {section}{\numberline {6.13}Суурь болон нарийвчилсан тохируулсан загварын харьцуулалт}{37}{section.173}%
+\contentsline {section}{\numberline {6.14}Практик хэрэглээний шинжилгээ}{37}{section.175}%
+\contentsline {subsection}{\numberline {6.14.1}Хэрэглээний хувилбар}{37}{subsection.176}%
+\contentsline {subsection}{\numberline {6.14.2}Хэмжээшүүлэх боломж (scalability)}{38}{subsection.181}%
+\contentsline {section}{\numberline {6.15}Үр дүнгийн хэлэлцүүлэг}{38}{section.183}%
+\contentsline {subsection}{\numberline {6.15.1}Мэдлэг дамжуулалт аргын үр дүнтэй байдал}{38}{subsection.184}%
+\contentsline {subsection}{\numberline {6.15.2}Загварын хязгаарлалтын шинжилгээ}{38}{subsection.185}%
+\contentsline {subsection}{\numberline {6.15.3}Одоогийн SOTA-тай харьцуулах}{39}{subsection.186}%
+\contentsline {chapter}{\numberline {7}Дүгнэлт}{40}{chapter.188}%
+\contentsline {section}{\numberline {7.1}Судалгааны үр дүнгийн хураангуй}{40}{section.189}%
+\contentsline {section}{\numberline {7.2}Дипломын зорилгуудын биелэлт}{40}{section.190}%
+\contentsline {section}{\numberline {7.3}Онолын хувь нэмэр}{40}{section.192}%
+\contentsline {section}{\numberline {7.4}Практик ач холбогдол}{41}{section.193}%
+\contentsline {section}{\numberline {7.5}Нийгмийн нөлөөлөл}{41}{section.194}%
+\contentsline {section}{\numberline {7.6}Судалгааны хязгаарлалт ба хүчин чадал}{42}{section.195}%
+\contentsline {subsection}{\numberline {7.6.1}Загварын хязгаарлалтууд}{42}{subsection.196}%
+\contentsline {subsection}{\numberline {7.6.2}Судалгааны хүчин чадал}{42}{subsection.200}%
+\contentsline {section}{\numberline {7.7}Цаашдын судалгааны чиглэл}{42}{section.201}%
+\contentsline {chapter}{Хавсралт}{43}{chapter*.207}%
+\contentsline {section}{А. Дүгнэлт гаргалт гаралтын дэлгэрэнгүй тайлан}{43}{section*.208}%
+\contentsline {section}{Б. Өгөгдлийн багцын эх сурвалж ба лиценз}{44}{section*.208}%
+\contentsline {chapter}{Ном зүй}{45}{section*.210}%

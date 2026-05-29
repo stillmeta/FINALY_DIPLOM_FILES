@@ -1,0 +1,12 @@
+MODEL/
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+modal-project/adapter
+web_finally/node_modules/
+codebaagii/data/*.jsonl
+*.node
+modal-project/train_cls.jsonl
+modal-project/*.jsonl

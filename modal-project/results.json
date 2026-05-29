@@ -1,0 +1,22 @@
+[
+  {
+    "filename": "F_test.mp4",
+    "frames": 4,
+    "report": "Энд хүчирхийлэл гэж бичнэ."
+  },
+  {
+    "filename": "F_test2.avi",
+    "frames": 4,
+    "report": "ШОШГО: ХҮЧИРХИЙЛЭЛ"
+  },
+  {
+    "filename": "N_test.mp4",
+    "frames": 4,
+    "report": "ШОШГО: ХҮЧИРХИЙЛЭЛГҮЙ"
+  },
+  {
+    "filename": "N_test2.avi",
+    "frames": 4,
+    "report": "ШОШГО: ХҮЧИРХИЙЛЭЛ"
+  }
+]
